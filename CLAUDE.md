@@ -23,7 +23,7 @@ An accessibility pass fixed all of these. Don't undo them.
 9. **Every page keeps** the skip link, `id="main"` on `<main>`, the favicon, and the `<noscript>` block that un-hides `.reveal`.
 10. **No `localStorage`, `sessionStorage` or IndexedDB** anywhere.
 11. **Colors come from `:root` tokens.** No hex values in rules.
-12. **Header and footer nav are identical across all five pages.** Change one, change all five.
+12. **Header nav is identical across all six pages.** Change one, change all of them.
 
 ## How to work here
 
@@ -41,13 +41,13 @@ Working: all five pages, shared nav and footer, the pixel-art temple on Home (`t
 
 Gaps, in priority order — `NEXT-STEPS.md` has the full list:
 
-1. **No contact details anywhere.** No email, LinkedIn, GitHub or resume link. The biggest gap for a portfolio aimed at hiring. Needs Apirith's decision on what to list, then a footer block on all five pages.
+1. **Contact is on Home and About only:** email, LinkedIn and a résumé PDF (`assets/resume/`, built from `apirith-sothea-resume.tex`; the public copy leaves out phone and location). No site-wide footer yet.
 2. **`assets/cad/fallout-smartwatch/drawing.pdf` is a 637-byte placeholder**, so the CAD page's main button leads nowhere.
 3. **Two sheets were never exported** — "Combined components" and "Power button + screen" show a pending state.
 4. **The three sheet PNGs are 640×480**, pulled from thumbnails inside the `.SLDDRW`. They need 300 DPI re-exports over the same filenames.
 5. **Smartwatch units unconfirmed** — the CAD page says mm.
-6. **Music page has no tracks.**
-7. **About page has a photo placeholder** and doesn't yet tell the Dana story that was meant to anchor it.
+6. **Music page has no tracks**, so it's out of the nav. The home page's Music gate shows a barricade and links to the page. Put it back in all five navs when tracks land.
+7. **No player or visit numbers on the Games page**, and no demos or screenshots for the AI projects.
 8. **`model.glb` is a rough stand-in** for the real assembly.
 
 The scroll-linked exploded-view interaction from the original brief isn't built. It needs per-part exports from the assembly, or a placeholder-shape prototype first.
