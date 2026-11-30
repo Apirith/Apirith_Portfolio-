@@ -1558,6 +1558,10 @@ h3 {
   margin-top: 2.8rem;
 }
 
+.narrow .bullet-list + h2 {
+  margin-top: 3.2rem;
+}
+
 .narrow p + .bullet-list,
 .narrow h3 + .bullet-list {
   margin-top: 1rem;

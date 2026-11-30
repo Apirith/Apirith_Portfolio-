@@ -24,7 +24,7 @@ Nothing below can be guessed.
 ## Next build steps
 
 - [ ] Contact block in the footer of all five pages, once details are decided
-- [ ] Write the Dana story into `about.html` — the origin chapter the site was designed around
+- [x] Write the Dana story into `about.html` — the origin chapter the site was designed around
 - [ ] Replace `model.glb` with the real assembly export
 
 ## Later

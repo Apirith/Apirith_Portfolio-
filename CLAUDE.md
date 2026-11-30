@@ -47,7 +47,7 @@ Gaps, in priority order — `NEXT-STEPS.md` has the full list:
 4. **The three sheet PNGs are 640×480**, pulled from thumbnails inside the `.SLDDRW`. They need 300 DPI re-exports over the same filenames.
 5. **Smartwatch units unconfirmed** — the CAD page says mm.
 6. **Music page has no tracks.**
-7. **About page has a photo placeholder** and doesn't yet tell the Dana story that was meant to anchor it.
+7. **About page résumé PDF is pending** (a "coming soon" chip). The page now tells the Dana story and lists experience, education and interests.
 8. **`model.glb` is a rough stand-in** for the real assembly.
 
 The scroll-linked exploded-view interaction from the original brief isn't built. It needs per-part exports from the assembly, or a placeholder-shape prototype first.
