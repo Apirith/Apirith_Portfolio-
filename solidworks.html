@@ -35,10 +35,9 @@
         <nav class="site-nav" aria-label="Main navigation">
           <a href="index.html">Home</a>
           <a href="about.html">About</a>
-          <a href="solidworks.html" aria-current="page">Solidworks</a>
+          <a href="solidworks.html" aria-current="page">SolidWorks</a>
           <a href="ai.html">AI</a>
           <a href="games.html">Games</a>
-          <a href="music.html">Music</a>
         </nav>
       </div>
     </header>
@@ -46,11 +45,11 @@
     <main id="main" class="page-shell">
       <section class="section">
         <div class="container narrow">
-          <p class="eyebrow">Solidworks</p>
-          <h1>Mechanical concepts and product studies.</h1>
+          <p class="eyebrow">SolidWorks</p>
+          <h1>A smartwatch I designed, built and costed for production.</h1>
           <p class="lede">
-            These projects focus on form, tolerancing, product narrative, and the kind
-            of design decisions that turn a simple idea into something you can touch.
+            From a SolidWorks model, to a working prototype on my wrist, to a plan for
+            building it at volume.
           </p>
         </div>
       </section>
@@ -92,6 +91,27 @@
               camera-orbit="35deg 72deg 105%"
             ></model-viewer>
             <p class="hero-viewer-hint">Drag to rotate · scroll the page as normal</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container narrow">
+          <p class="eyebrow reveal">Manufacturing readiness</p>
+          <h2 id="case-study" class="reveal">What it would take to build at volume</h2>
+          <p class="reveal">
+            I took the working prototype one step further and asked what it would take to build it at volume: what the parts cost, what the enclosure needs to be moldable, and how a pilot build would be gated.
+          </p>
+          <ul class="bullet-list reveal">
+            <li>Costed the parts at 1, 100 and 1,000 units from published supplier prices, and estimated that the display board costs about $9–11 to make against the $29.75 I paid for it.</li>
+            <li>Found that the development board is about 75% of parts cost at 1,000 units. A custom board built around a bare ESP32-S3 module is projected to cut unit cost by about 37%, to $17.27.</li>
+            <li>Planned the enclosure for injection molding (draft, wall thickness, undercuts) and laid out an EVT, DVT and PVT gate plan with a 10-unit pilot build and reliability tests.</li>
+          </ul>
+          <p class="reveal">
+            The pilot build and tests haven&apos;t run yet, so test results and design changes are projections. The document marks which numbers are measured, quoted or planned.
+          </p>
+          <div class="cta-row reveal">
+            <a class="button primary" href="assets/cad/fallout-smartwatch/watch-case-study.pdf" target="_blank" rel="noopener noreferrer">Read the case study (PDF, opens in a new tab)</a>
           </div>
         </div>
       </section>
@@ -277,37 +297,6 @@
             <li>Phased delivery: each phase shipped something working before the next one began.</li>
           </ul>
 
-          <h3 id="case-study" class="reveal">Manufacturing readiness case study</h3>
-          <p class="reveal">
-            I took the working prototype one step further and asked what it would take to build it at volume: what the parts cost, what the enclosure needs to be moldable, and how a pilot build would be gated.
-          </p>
-          <ul class="bullet-list reveal">
-            <li>Costed the parts at 1, 100 and 1,000 units from published supplier prices, and estimated that the display board costs about $9–11 to make against the $29.75 I paid for it.</li>
-            <li>Found that the development board is about 75% of parts cost at 1,000 units. A custom board built around a bare ESP32-S3 module is projected to cut unit cost by about 37%, to $17.27.</li>
-            <li>Planned the enclosure for injection molding (draft, wall thickness, undercuts) and laid out an EVT, DVT and PVT gate plan with a 10-unit pilot build and reliability tests.</li>
-          </ul>
-          <p class="reveal">
-            The pilot build and tests haven&apos;t run yet, so test results and design changes are projections. The document marks which numbers are measured, quoted or planned.
-          </p>
-          <div class="cta-row reveal">
-            <a class="button primary" href="assets/cad/fallout-smartwatch/watch-case-study.pdf" target="_blank" rel="noopener noreferrer">Read the case study (PDF, opens in a new tab)</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="container narrow">
-          <p class="eyebrow reveal">Practice · Fundamentals</p>
-          <h2 class="reveal">Mechanical design & product engineering</h2>
-          <ul class="bullet-list reveal">
-            <li>Built SolidWorks models of consumer electronics inspired geometries (AirPods housings, iPhone case profiles) to develop foundational skills in 3D Solidworks, enclosure design, and parametric modeling.</li>
-            <li>Created 2D drawings and basic blueprints, applying introductory GD&T concepts, dimensional constraints, and material annotations.</li>
-            <li>Practiced core DFM/DFA principles such as draft angles, wall thickness awareness, simple snap fit geometries, and part simplification for manufacturability.</li>
-            <li>Developed beginner level tolerance awareness through iterative sketch constraints, fit/clearance adjustments, and multi body part interactions.</li>
-            <li>Explored basic mechanical analysis concepts: stress concentration, deformation risk, drop impact considerations, to understand failure modes in enclosure designs.</li>
-            <li>Designed and printed 3D models using Tinkercad and consumer grade 3D printers, gaining hands on experience with prototyping workflows and physical part evaluation.</li>
-            <li>Completed wire soldering for the Fallout inspired smartwatch assembly and now working on combining components and 3D printing remaining parts for the final prototype.</li>
-          </ul>
         </div>
       </section>
     </main>

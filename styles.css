@@ -215,6 +215,9 @@ img {
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--temple-gold);
   font-family: "Pixelify Sans", "Manrope", sans-serif;
   font-size: 1.15rem;
@@ -711,6 +714,18 @@ model-viewer {
   font-weight: 700;
 }
 
+.temple-role {
+  margin: 0.9rem 0 0;
+  max-width: 60ch;
+  color: var(--dark-text);
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+.temple-contact {
+  margin-top: 1.2rem;
+}
+
 .temple-status {
   margin: 0.8rem 0 0;
   color: var(--temple-muted);
@@ -767,6 +782,17 @@ model-viewer {
 
 .page-shell > .section:first-child a {
   color: var(--temple-gold);
+}
+
+.page-shell > .section:first-child .button.primary {
+  background: var(--temple-gold);
+  color: var(--temple-dialog);
+  border-color: var(--temple-gold);
+}
+
+.page-shell > .section:first-child .button.secondary {
+  color: var(--temple-gold);
+  border-color: var(--temple-gold);
 }
 
 .page-shell > .section:first-child .eyebrow {
@@ -1559,6 +1585,10 @@ h3 {
   margin-top: 2.8rem;
 }
 
+.narrow p + h2 {
+  margin-top: 3.2rem;
+}
+
 .narrow p + .bullet-list,
 .narrow h3 + .bullet-list {
   margin-top: 1rem;
@@ -1616,6 +1646,14 @@ h3 {
 }
 
 /* Sheet grid ---------------------------------------------------------------- */
+
+/* "Open full size" links under each sheet: a 44px tap target */
+.sheet-grid figcaption a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 
 .sheet-grid {
   display: grid;

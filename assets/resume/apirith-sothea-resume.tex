@@ -1,0 +1,119 @@
+%==============================================================
+\documentclass[10pt]{article}
+
+\usepackage[letterpaper,top=0.4in,bottom=0.38in,left=0.6in,right=0.6in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tabularx}
+
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\renewcommand{\arraystretch}{0.9}
+\linespread{0.92}
+
+% ---- Section headers: bold small caps with a rule underneath ----
+\titleformat{\section}
+  {\normalsize\bfseries\scshape}{}{0em}{}[\vspace{0pt}\hrule\vspace{1pt}]
+\titlespacing*{\section}{0pt}{2pt}{1pt}
+
+% ---- Bullet list ----
+\newlist{bullets}{itemize}{1}
+\setlist[bullets]{leftmargin=1.3em,topsep=0pt,itemsep=0pt,parsep=0pt,label=\textbullet}
+
+% ---- Experience entry: org (left) location (right); title (left) dates (right) ----
+\newcommand{\entry}[4]{%
+  \begin{tabularx}{\textwidth}{@{}Xr@{}}
+    \textbf{#1} & #2 \\
+    \textit{#3} & \textit{#4} \\
+  \end{tabularx}%
+}
+
+\begin{document}
+
+%==================== HEADER ====================
+\begin{center}
+  {\LARGE\bfseries Apirith Sothea}\\[3pt]
+  {\footnotesize
+  \href{mailto:Apiriths@gmail.com}{Apiriths@gmail.com} ~\textbar~
+  \href{https://linkedin.com/in/apirith-sothea}{linkedin.com/in/apirith-sothea} ~\textbar~
+  \href{https://github.com/Apirith}{github.com/Apirith} ~\textbar~
+  \href{https://apirithportfolio.netlify.app}{apirithportfolio.netlify.app}}
+\end{center}
+
+%==================== EXPERIENCE ====================
+
+\section{Experience}
+
+\entry{Speridian Technologies}{Remote}{Technical Program Manager}{May 2025 -- Present}
+\begin{bullets}
+  \item Lead operations and program analysis across concurrent cross-functional workstreams, tracking milestones, dependencies, and risks and escalating deviations with corrective actions.
+  \item Deliver steering and status reporting to executive leadership (CEO, CFO, President, EVP) through dashboards in Excel, Power BI, and Python covering KPIs, schedule slips, and open issues.
+  \item Build AI workflow automation with Power Automate, Excel, and Copilot to replace manual tracking and reporting; lead SharePoint migrations.
+  \item Build Python automation for validation, reporting, and data processing, improving cycle time and issue visibility.
+  \item Supervise a 4--5 person full-time team and two interns, setting task assignments and tracking deliverables against schedule and quality targets.
+  \item Translate RFP and product requirements, including an acquisition and partnership RFP, into requirement documents, task breakdowns, and release schedules.
+  \item Coordinate execution across IT, HR, Marketing, and executive stakeholders, driving root-cause investigation of open issues to timely closure.
+  \item Lead two corporate website rebrands from requirements and content migration through stakeholder review and launch.
+  \item Maintain change logs, decision records, and phase-gate readiness criteria; manage six recurring award programs.
+\end{bullets}
+
+\entry{Genesis10}{Manhattan, NY}{Operations \& Program Analyst (Internship)}{Dec 2022 -- Aug 2024}
+\begin{bullets}
+  \item Analyze workflow and operational data to identify risks, bottlenecks, and process gaps affecting project execution.
+  \item Build classification and testing workflows across 1,200+ product categories, improving data quality and accuracy.
+  \item Build FLSA compliance models and dashboards improving visibility into operational risks and schedule adherence.
+  \item Maintain workflow maps, decision logs, and reproducible analysis steps for operations and program teams.
+\end{bullets}
+
+\entry{Cirkel (Academic Partnership)}{Remote --- Germany}{Technical Project \& Product Support}{Aug 2023 -- Dec 2023}
+\begin{bullets}
+  \item Document requirements, constraints, and evaluation criteria for early-stage product concepts, tracking milestones and deliverables in Jira under an Agile cadence.
+  \item Run structured prototype testing to identify usability issues, reliability risks, and boundary conditions, maintaining test notes and review materials.
+\end{bullets}
+
+\entry{AIA Cambodia}{Phnom Penh, Cambodia}{Actuarial Analyst}{Mar 2021 -- Dec 2021}
+\begin{bullets}
+  \item Support pricing for a COVID-19 insurance product launch, applying statistical methods and coordinating analytical deliverables across underwriting, operations, and product teams.
+  \item Price group premiums for corporate clients across multiple industries, using Excel macros to tailor rate tables to employer size from 500 to 3,000+ employees.
+  \item Calculate customer valuations, risk assessments and translate results into premium recommendations for product teams.
+\end{bullets}
+
+%==================== PROJECTS ====================
+\section{Projects}
+
+\textbf{ToolStack --- AI Workflow Automation Platform}
+\begin{bullets}
+  \item Build an 11-module Python pipeline with tool-calling, validation logic, and automated data processing, with documented inputs and evaluation criteria.
+  \item Prototype AI assistants and automation scripts on the Claude and OpenAI APIs that speed evaluation and keep documentation consistent.
+\end{bullets}
+
+\textbf{Redacto --- Full-Stack PII Redaction System}
+\begin{bullets}
+  \item Develop a full-stack redaction system with batch processing, structured logging, and reliability checks, plus operator documentation for testing and deployment.
+\end{bullets}
+
+\textbf{Wearable Smartwatch Prototype --- Electronics \& Enclosure}
+\begin{bullets}
+  \item Design a smartwatch enclosure in SolidWorks (assemblies, 2D drawings) and build a physical prototype around an ESP32-S3 touch-LCD board and a LiPo cell.
+\end{bullets}
+
+%==================== EDUCATION ====================
+\section{Education}
+\begin{tabularx}{\textwidth}{@{}Xr@{}}
+\textbf{Clarkson University} --- B.S., Engineering \& Management & Potsdam, NY \\
+\end{tabularx}
+
+%==================== SKILLS ====================
+\section{Skills}
+
+\textbf{AI \& Automation:} AI prototyping; AI workflow automation; Claude and OpenAI APIs; Power Automate; Microsoft Copilot; Python scripting; automation of reporting and validation.\\
+\textbf{Program \& Operations:} Program analysis; operations coordination; project coordination; steering and status reporting; milestone, risk, and issue tracking; phase-gate and readiness reviews; cross-functional coordination; stakeholder management.\\
+\textbf{Data \& Analytics:} Excel (advanced, macros); Power BI; Tableau; SQL; dashboards and KPI tracking; trend and data-quality analysis; statistical methods.\\
+\textbf{Actuarial \& Pricing:} Group premium pricing; rate tables by employer size; customer valuation; risk assessment.\\
+\textbf{Tools:} Jira; Microsoft Project; SharePoint; Git; Docker; FastAPI; TypeScript.\\
+
+\end{document}

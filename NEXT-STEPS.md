@@ -13,7 +13,7 @@
 
 Nothing below can be guessed.
 
-- [ ] **Contact details** — email, LinkedIn, GitHub, resume. Which of these go on the site?
+- [x] **Contact details** — email, LinkedIn and résumé PDF on Home and About
 - [ ] **`drawing.pdf`** — export all sheets from SolidWorks. The CAD page's main button currently opens a 637-byte placeholder
 - [ ] **Sheet re-exports at 300 DPI** — the three live images are 640×480 thumbnails pulled from the `.SLDDRW`
 - [ ] **The two missing sheets** — Combined components, Power button + screen
@@ -23,8 +23,8 @@ Nothing below can be guessed.
 
 ## Next build steps
 
-- [ ] Contact block in the footer of all five pages, once details are decided
-- [ ] Write the Dana story into `about.html` — the origin chapter the site was designed around
+- [ ] Optional: a contact footer on every page (Home and About already carry the links)
+- [x] Write the Dana story into `about.html` — the origin chapter the site was designed around
 - [ ] Replace `model.glb` with the real assembly export
 
 ## Later
