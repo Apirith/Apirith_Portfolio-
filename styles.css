@@ -1569,14 +1569,35 @@ h3 {
 
 /* Spec strip -------------------------------------------------------------- */
 
+/* Four equal cells, each centered, with a rule between them, so the gaps read
+   the same whatever the length of each value. Two per row on narrow screens. */
 .spec-strip {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 2rem 1.5rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   margin: 3rem 0;
   padding: 2.5rem 0;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+
+.spec-strip > div {
+  padding: 0 1rem;
+}
+
+.spec-strip > div + div {
+  border-left: 1px solid var(--border);
+}
+
+@media (max-width: 720px) {
+  .spec-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 2rem;
+  }
+
+  .spec-strip > div:nth-child(odd) {
+    border-left: 0;
+  }
 }
 
 .spec-strip .value {
