@@ -41,7 +41,7 @@ Working: all five pages, shared nav and footer, the pixel-art temple on Home (`t
 
 Gaps, in priority order — `NEXT-STEPS.md` has the full list:
 
-1. **Contact is on Home and About only:** email, LinkedIn and a résumé PDF (`assets/resume/`, built from `apirith-sothea-resume.tex`; the public copy leaves out phone and location). No site-wide footer yet.
+1. **Contact is on About only** (Home keeps a one-line role statement): email, LinkedIn and a résumé PDF (`assets/resume/`, built from `apirith-sothea-resume.tex`; the public copy leaves out phone and location). No site-wide footer yet.
 2. **`assets/cad/fallout-smartwatch/drawing.pdf` is a 637-byte placeholder**, so the CAD page's main button leads nowhere.
 3. **Two sheets were never exported** — "Combined components" and "Power button + screen" show a pending state.
 4. **The three sheet PNGs are 640×480**, pulled from thumbnails inside the `.SLDDRW`. They need 300 DPI re-exports over the same filenames.
