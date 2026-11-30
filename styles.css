@@ -1,29 +1,62 @@
 :root {
-  --bg: #ffffff;
-  --surface: #f5f5f7;
-  --surface-2: #fbfbfd;
-  --border: #d2d2d7;
-  --text: #1d1d1f;
-  --muted: #6e6e73;
-  --accent: #0071e3;
-  /* Text-safe accent: 6.56:1 on white, 6.02:1 on --surface, 5.72:1 on --accent-soft */
-  --accent-text: #0a5bb8;
-  --accent-soft: #e8f0fe;
-  --shadow: rgba(0, 0, 0, 0.08);
-  --header-bg: rgba(255, 255, 255, 0.8);
-  --header-border: rgba(0, 0, 0, 0.06);
+  /* Sandstone. Contrast is computed: see DESIGN-SYSTEM.md § 2 */
+  --bg: #f4eee1;
+  --surface: #eae0cc;
+  --surface-2: #f8f3e8;
+  --border: #c9b99a;
+  --text: #2a2118;
+  --muted: #5c4f40;
+  --accent: #b8651f;
+  /* Text-safe accent: 6.28:1 on bg, 5.55:1 on --surface, 5.58:1 on --accent-soft */
+  --accent-text: #8a4310;
+  --accent-soft: #f2dfc4;
+  --shadow: rgba(42, 33, 24, 0.16);
+  --header-bg: #2a2119;
+  --header-border: #0e0a08;
+
+  /* Temple chrome: the header bar and the home scene. Fixed in both appearances. */
+  --temple-bar: #2a2119;
+  --temple-bar-edge: #4a3a2a;
+  --temple-bar-light: #6e5a42;
+  --temple-ink: #f1e4cc;
+  --temple-gold: #ffe3a3;
+  --temple-glow: #f2a541;
+  --temple-night: #120d18;
+  --temple-plate: #e0be85;
+  --temple-plate-ink: #2a1e16;
+  --temple-plate-edge: #4a3423;
+  --temple-dialog: #1b1420;
+  --temple-dialog-text: #e6d9c4;
+  --temple-kicker: #f6b26b;
+  --temple-ember: #e8835a;
+  --temple-key: #2c2234;
+  --temple-enter: #e8692e;
+  --temple-muted: #b9a98f;
+  --caution: #ffc21a;
+  --caution-ink: #1b1420;
+  --torch-wood: #7a4f2b;
+  --torch-wood-light: #a06a3b;
+  --torch-cloth: #4a3826;
+  --torch-cloth-light: #6b5238;
+  --torch-iron: #2e2b2c;
+  --torch-iron-light: #4c4746;
+  --flame-tip: #c8361a;
+  --flame-outer: #ef6f22;
+  --flame-mid: #ffa630;
+  --flame-core: #fff0a0;
+  --torch-glow: #ff9a3c;
   /* Text sitting on the always-light thumbnail gradients; stays fixed in dark mode */
   --thumb-ink: #1d1d1f;
 
   /* Always dark, in both appearances — the home hero. Not tied to color-scheme. */
-  --dark-bg: #000000;
-  --dark-surface: #111113;
-  --dark-text: #f5f5f7;
-  --dark-muted: #a1a1a6;
+  --dark-bg: #120d18;
+  --dark-surface: #1f1813;
+  --dark-text: #f1e7d6;
+  --dark-muted: #bfae95;
 
-  --radius-lg: 28px;
-  --radius-md: 18px;
-  --radius-sm: 12px;
+  --radius-lg: 6px;
+  --radius-md: 4px;
+  --radius-sm: 3px;
   --max-width: 1240px;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -33,19 +66,18 @@
    No rule below this block should need to change for dark mode to work. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #101114;
-    --surface: #191b1f;
-    --surface-2: #1c1f24;
-    --border: #2c2f35;
-    --text: #f2f3f5;
-    --muted: #a2a7b0;
-    --accent: #4da3ff;
-    /* 8.82:1 on bg · 8.06:1 on surface · 7.28:1 on accent-soft */
-    --accent-text: #6fb6ff;
-    --accent-soft: #16243a;
+    /* Night stone */
+    --bg: #15110d;
+    --surface: #1f1913;
+    --surface-2: #251e17;
+    --border: #3a2f24;
+    --text: #f1e7d6;
+    --muted: #bfae95;
+    --accent: #e89a4a;
+    /* 10.23:1 on bg · 9.48:1 on surface · 8.17:1 on accent-soft */
+    --accent-text: #f2b36b;
+    --accent-soft: #33240f;
     --shadow: rgba(0, 0, 0, 0.5);
-    --header-bg: rgba(16, 17, 20, 0.72);
-    --header-border: rgba(255, 255, 255, 0.08);
   }
 
   /* Drawing sheets are white-ground technical images and would glow at full
@@ -89,8 +121,9 @@ a:hover {
   border-radius: 6px;
 }
 
-.dark-section :where(a, button):focus-visible {
-  outline-color: #7fc0ff;
+.dark-section :where(a, button):focus-visible,
+.site-header :where(a, button):focus-visible {
+  outline-color: var(--temple-gold);
 }
 
 /* Skip link ---------------------------------------------------------- */
@@ -167,10 +200,10 @@ img {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: var(--header-bg);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid var(--header-border);
+  /* Carved stone bar, the same in both appearances */
+  background: var(--temple-bar);
+  border-bottom: 3px solid var(--header-border);
+  box-shadow: inset 0 -5px 0 var(--temple-bar-edge), inset 0 2px 0 var(--temple-bar-light);
 }
 
 .nav-wrap {
@@ -182,8 +215,9 @@ img {
 }
 
 .brand {
-  color: var(--text);
-  font-size: 0.95rem;
+  color: var(--temple-gold);
+  font-family: "Pixelify Sans", "Manrope", sans-serif;
+  font-size: 1.15rem;
   font-weight: 700;
   letter-spacing: -0.01em;
 }
@@ -207,21 +241,23 @@ img {
   align-items: center;
   min-height: 44px;
   padding: 0 0.85rem;
-  border-radius: 999px;
-  color: var(--text);
+  border-radius: var(--radius-sm);
+  color: var(--temple-ink);
+  font-family: "Pixelify Sans", "Manrope", sans-serif;
   font-weight: 500;
-  font-size: 0.9rem;
+  font-size: 1.02rem;
   line-height: 1.2;
 }
 
 .site-nav a:hover {
   text-decoration: none;
-  background: var(--surface);
+  color: var(--temple-gold);
+  background: var(--temple-bar-edge);
 }
 
 /* Current page: weight + colour + an underline bar, never colour alone */
 .site-nav a[aria-current="page"] {
-  color: var(--accent-text);
+  color: var(--temple-gold);
   font-weight: 700;
 }
 
@@ -231,9 +267,9 @@ img {
   left: 0.85rem;
   right: 0.85rem;
   bottom: 6px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--accent-text);
+  height: 3px;
+  border-radius: 0;
+  background: var(--temple-glow);
 }
 
 /* Type ------------------------------------------------------------- */
@@ -310,7 +346,7 @@ h3 {
   justify-content: center;
   min-height: 44px;
   padding: 0.85rem 1.6rem;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   font-weight: 600;
   font-size: 0.95rem;
   transition: transform 0.35s var(--ease), opacity 0.35s var(--ease);
@@ -329,9 +365,9 @@ h3 {
 }
 
 .dark-section .button.primary {
-  background: white;
-  color: var(--dark-bg);
-  border-color: white;
+  background: var(--temple-gold);
+  color: var(--temple-dialog);
+  border-color: var(--temple-gold);
 }
 
 .button.secondary {
@@ -341,8 +377,8 @@ h3 {
 }
 
 .dark-section .button.secondary {
-  color: var(--dark-text);
-  border-color: rgba(255, 255, 255, 0.3);
+  color: var(--temple-gold);
+  border-color: var(--temple-gold);
 }
 
 .link-arrow {
@@ -408,8 +444,8 @@ model-viewer {
 }
 
 .mini-card.accent {
-  background: rgba(0, 113, 227, 0.16);
-  border-color: rgba(0, 113, 227, 0.4);
+  background: color-mix(in srgb, var(--temple-glow) 16%, transparent);
+  border-color: color-mix(in srgb, var(--temple-glow) 45%, transparent);
 }
 
 .card-label,
@@ -425,6 +461,642 @@ model-viewer {
 
 .dark-section .card-label {
   color: var(--dark-muted);
+}
+
+/* Temple scene (home) ---------------------------------------------------- */
+/* The scene is a 640x360 pixel canvas. Positions below are fractions of that
+   frame, so overlays line up at every width: gates sit on the gallery wall,
+   the character stands on the walkway in front. */
+
+.temple {
+  /* The home page is only the temple, so it fills the window under the header */
+  min-height: calc(100vh - 56px);
+  padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(2.5rem, 5vw, 4rem);
+  background: var(--temple-night);
+}
+
+.temple-scene {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border: 4px solid var(--temple-gold);
+  box-shadow: 0 0 0 4px var(--temple-night), 0 0 0 8px var(--temple-ember);
+  overflow: hidden;
+  background: var(--temple-dialog);
+}
+
+.temple-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.temple-gates {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.temple-gate {
+  position: absolute;
+  left: var(--x);
+  top: 53.9%;
+  width: 6.6%;
+  height: 19.4%;
+  min-height: 44px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.temple-gate-main {
+  width: 8.6%;
+}
+
+.temple-gate:hover {
+  text-decoration: none;
+}
+
+.temple-plate {
+  padding: 2px 8px;
+  background: var(--temple-plate);
+  color: var(--temple-plate-ink);
+  border: 2px solid var(--temple-plate-edge);
+  font-family: "Pixelify Sans", "Manrope", sans-serif;
+  font-size: clamp(0.7rem, 1.2vw, 0.95rem);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.temple-gate:hover .temple-plate,
+.temple-gate.is-here .temple-plate {
+  background: var(--temple-gold);
+}
+
+.temple-gate[data-closed] .temple-plate {
+  background: var(--temple-muted);
+}
+
+.temple-barricade {
+  position: absolute;
+  left: var(--x);
+  bottom: 25.3%;
+  width: 7.4%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.temple-barricade-sign {
+  padding: 2px 4px;
+  margin-bottom: 2px;
+  background: var(--caution);
+  color: var(--caution-ink);
+  border: 2px solid var(--caution-ink);
+  font-family: "Pixelify Sans", "Manrope", sans-serif;
+  font-size: clamp(0.5rem, 0.85vw, 0.7rem);
+  font-weight: 700;
+  line-height: 1.05;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.temple-barricade-bar {
+  width: 100%;
+  height: 8px;
+  border: 2px solid var(--caution-ink);
+  background: repeating-linear-gradient(-45deg, var(--caution) 0 5px, var(--caution-ink) 5px 10px);
+}
+
+.temple-hero {
+  position: absolute;
+  left: 50%;
+  bottom: 22.8%;
+  width: 2.9%;
+  transform: translateX(-50%);
+  transition-property: left;
+  transition-timing-function: linear;
+  pointer-events: none;
+}
+
+.temple-hero svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.temple-hero.is-facing-left svg {
+  transform: scaleX(-1);
+}
+
+.temple-hero.is-inside {
+  opacity: 0;
+}
+
+.temple-legs-b {
+  opacity: 0;
+}
+
+.temple-hero.is-walking .temple-legs-a {
+  animation: temple-step-a 260ms steps(1) infinite;
+}
+
+.temple-hero.is-walking .temple-legs-b {
+  animation: temple-step-b 260ms steps(1) infinite;
+}
+
+@keyframes temple-step-a {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes temple-step-b {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+.temple-dialog {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(540px, 88%);
+  max-height: 92%;
+  overflow: auto;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  background: var(--temple-dialog);
+  color: var(--temple-dialog-text);
+  border: 4px solid var(--temple-gold);
+  box-shadow: 0 0 0 4px var(--temple-dialog), 0 0 0 8px var(--temple-ember);
+}
+
+.temple-dialog[hidden] {
+  display: none;
+}
+
+.temple-dialog-kicker {
+  margin: 0;
+  color: var(--temple-kicker);
+  font-family: "Pixelify Sans", "Manrope", sans-serif;
+  font-size: 0.95rem;
+}
+
+.temple-dialog-title {
+  margin: 0.4rem 0 0;
+  color: var(--dark-text);
+  font-size: clamp(1.3rem, 2.6vw, 1.75rem);
+}
+
+.temple-dialog-text {
+  margin: 0.6rem 0 0;
+  line-height: 1.6;
+}
+
+.temple-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.1rem;
+}
+
+.temple-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.temple-title {
+  flex: 1 1 520px;
+  margin: 0;
+  color: var(--dark-text);
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  line-height: 1.15;
+  font-weight: 800;
+}
+
+.temple-controls {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.temple-controls[hidden],
+.temple-status[hidden] {
+  display: none;
+}
+
+.temple-key {
+  min-width: 52px;
+  min-height: 52px;
+  padding: 0 0.9rem;
+  background: var(--temple-key);
+  color: var(--temple-gold);
+  border: 2px solid var(--temple-gold);
+  border-radius: 0;
+  font-family: "Pixelify Sans", "Manrope", sans-serif;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.temple-key-enter {
+  background: var(--temple-enter);
+  color: var(--temple-dialog);
+  border-color: var(--temple-enter);
+  font-weight: 700;
+}
+
+.temple-status {
+  margin: 0.8rem 0 0;
+  color: var(--temple-muted);
+  font-family: "Pixelify Sans", "Manrope", sans-serif;
+  font-size: 0.95rem;
+}
+
+/* Phones: the scene is too small for plates on every gate to read, so they
+   shrink, and the character stays put while the gates remain plain links. */
+@media (max-width: 560px) {
+  .temple-plate {
+    padding: 1px 3px;
+    border-width: 1px;
+  }
+
+  .temple-barricade-sign {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .temple-hero {
+    transition: none;
+  }
+
+  .temple-hero.is-walking .temple-legs-a,
+  .temple-hero.is-walking .temple-legs-b {
+    animation: none;
+  }
+}
+
+/* Gate hall: the opening section of every inner page ----------------------- */
+/* Each page is a gate off the temple on the home page, so its intro is the
+   inside of that gate: a dark stone hall, the page name on a carved plate,
+   two torches, and a naga balustrade underneath. CSS only, no extra markup. */
+
+.page-shell > .section:first-child {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--temple-bar);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--temple-night) 60%, transparent) 2px, transparent 2px),
+    linear-gradient(90deg, color-mix(in srgb, var(--temple-night) 45%, transparent) 2px, transparent 2px);
+  background-size: 56px 28px;
+  color: var(--dark-text);
+  border-bottom: 14px solid var(--temple-bar-edge);
+  box-shadow: inset 0 -16px 0 var(--temple-bar-light);
+}
+
+.page-shell > .section:first-child .lede,
+.page-shell > .section:first-child p {
+  color: var(--dark-text);
+}
+
+.page-shell > .section:first-child a {
+  color: var(--temple-gold);
+}
+
+.page-shell > .section:first-child .eyebrow {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  background: var(--temple-plate);
+  color: var(--temple-plate-ink);
+  border: 3px solid var(--temple-plate-edge);
+  font-family: "Pixelify Sans", "Manrope", sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+}
+
+/* Torches: pixel-art wall torches, Minecraft by way of Indiana Jones.
+   Each pseudo-element is one 7px pixel; box-shadows paint the torch: flame,
+   cloth wrap, wooden handle and an iron wall bracket. Three flame frames
+   swap in steps so it flickers like a sprite. */
+.page-shell > .section:first-child::before,
+.page-shell > .section:first-child::after {
+  content: "";
+  position: absolute;
+  top: 3rem;
+  width: 7px;
+  height: 7px;
+  background: transparent;
+  box-shadow:
+    14px 0px 0 0 var(--flame-tip),
+    14px 7px 0 0 var(--flame-outer),
+    21px 7px 0 0 var(--flame-tip),
+    7px 14px 0 0 var(--flame-tip),
+    14px 14px 0 0 var(--flame-mid),
+    21px 14px 0 0 var(--flame-outer),
+    7px 21px 0 0 var(--flame-outer),
+    14px 21px 0 0 var(--flame-core),
+    21px 21px 0 0 var(--flame-mid),
+    28px 21px 0 0 var(--flame-tip),
+    7px 28px 0 0 var(--flame-mid),
+    14px 28px 0 0 var(--flame-core),
+    21px 28px 0 0 var(--flame-core),
+    28px 28px 0 0 var(--flame-outer),
+    7px 35px 0 0 var(--flame-outer),
+    14px 35px 0 0 var(--flame-mid),
+    21px 35px 0 0 var(--flame-core),
+    28px 35px 0 0 var(--flame-mid),
+    7px 42px 0 0 var(--flame-tip),
+    14px 42px 0 0 var(--flame-outer),
+    21px 42px 0 0 var(--flame-mid),
+    28px 42px 0 0 var(--flame-outer),
+    28px 7px 0 0 var(--flame-mid),
+    7px 49px 0 0 var(--torch-cloth),
+    14px 49px 0 0 var(--torch-cloth-light),
+    21px 49px 0 0 var(--torch-cloth),
+    28px 49px 0 0 var(--torch-cloth-light),
+    7px 56px 0 0 var(--torch-cloth-light),
+    14px 56px 0 0 var(--torch-cloth),
+    21px 56px 0 0 var(--torch-cloth-light),
+    28px 56px 0 0 var(--torch-cloth),
+    7px 63px 0 0 var(--torch-cloth),
+    14px 63px 0 0 var(--torch-cloth-light),
+    21px 63px 0 0 var(--torch-cloth),
+    28px 63px 0 0 var(--torch-cloth-light),
+    14px 70px 0 0 var(--torch-wood-light),
+    21px 70px 0 0 var(--torch-wood),
+    14px 77px 0 0 var(--torch-wood-light),
+    21px 77px 0 0 var(--torch-wood),
+    14px 84px 0 0 var(--torch-wood-light),
+    21px 84px 0 0 var(--torch-wood),
+    14px 91px 0 0 var(--torch-wood-light),
+    21px 91px 0 0 var(--torch-wood),
+    14px 98px 0 0 var(--torch-wood-light),
+    21px 98px 0 0 var(--torch-wood),
+    14px 105px 0 0 var(--torch-wood-light),
+    21px 105px 0 0 var(--torch-wood),
+    14px 112px 0 0 var(--torch-wood-light),
+    21px 112px 0 0 var(--torch-wood),
+    14px 119px 0 0 var(--torch-wood-light),
+    21px 119px 0 0 var(--torch-wood),
+    14px 126px 0 0 var(--torch-wood-light),
+    21px 126px 0 0 var(--torch-wood),
+    14px 133px 0 0 var(--torch-wood-light),
+    21px 133px 0 0 var(--torch-wood),
+    0px 98px 0 0 var(--torch-iron-light),
+    7px 98px 0 0 var(--torch-iron-light),
+    28px 98px 0 0 var(--torch-iron-light),
+    35px 98px 0 0 var(--torch-iron-light),
+    0px 105px 0 0 var(--torch-iron),
+    7px 105px 0 0 var(--torch-iron),
+    28px 105px 0 0 var(--torch-iron),
+    35px 105px 0 0 var(--torch-iron),
+    0px 112px 0 0 var(--torch-iron),
+    35px 112px 0 0 var(--torch-iron),
+    17px 21px 110px 56px color-mix(in srgb, var(--torch-glow) 34%, transparent),
+    17px 21px 34px 14px color-mix(in srgb, var(--torch-glow) 45%, transparent);
+  animation: torch-flicker 450ms steps(1) infinite;
+}
+
+.page-shell > .section:first-child::before {
+  left: clamp(1.5rem, 6vw, 5rem);
+}
+
+.page-shell > .section:first-child::after {
+  right: calc(clamp(1.5rem, 6vw, 5rem) + 35px);
+  animation-delay: -220ms;
+}
+
+@keyframes torch-flicker {
+  0% {
+    box-shadow:
+    14px 0px 0 0 var(--flame-tip),
+    14px 7px 0 0 var(--flame-outer),
+    21px 7px 0 0 var(--flame-tip),
+    7px 14px 0 0 var(--flame-tip),
+    14px 14px 0 0 var(--flame-mid),
+    21px 14px 0 0 var(--flame-outer),
+    7px 21px 0 0 var(--flame-outer),
+    14px 21px 0 0 var(--flame-core),
+    21px 21px 0 0 var(--flame-mid),
+    28px 21px 0 0 var(--flame-tip),
+    7px 28px 0 0 var(--flame-mid),
+    14px 28px 0 0 var(--flame-core),
+    21px 28px 0 0 var(--flame-core),
+    28px 28px 0 0 var(--flame-outer),
+    7px 35px 0 0 var(--flame-outer),
+    14px 35px 0 0 var(--flame-mid),
+    21px 35px 0 0 var(--flame-core),
+    28px 35px 0 0 var(--flame-mid),
+    7px 42px 0 0 var(--flame-tip),
+    14px 42px 0 0 var(--flame-outer),
+    21px 42px 0 0 var(--flame-mid),
+    28px 42px 0 0 var(--flame-outer),
+    28px 7px 0 0 var(--flame-mid),
+    7px 49px 0 0 var(--torch-cloth),
+    14px 49px 0 0 var(--torch-cloth-light),
+    21px 49px 0 0 var(--torch-cloth),
+    28px 49px 0 0 var(--torch-cloth-light),
+    7px 56px 0 0 var(--torch-cloth-light),
+    14px 56px 0 0 var(--torch-cloth),
+    21px 56px 0 0 var(--torch-cloth-light),
+    28px 56px 0 0 var(--torch-cloth),
+    7px 63px 0 0 var(--torch-cloth),
+    14px 63px 0 0 var(--torch-cloth-light),
+    21px 63px 0 0 var(--torch-cloth),
+    28px 63px 0 0 var(--torch-cloth-light),
+    14px 70px 0 0 var(--torch-wood-light),
+    21px 70px 0 0 var(--torch-wood),
+    14px 77px 0 0 var(--torch-wood-light),
+    21px 77px 0 0 var(--torch-wood),
+    14px 84px 0 0 var(--torch-wood-light),
+    21px 84px 0 0 var(--torch-wood),
+    14px 91px 0 0 var(--torch-wood-light),
+    21px 91px 0 0 var(--torch-wood),
+    14px 98px 0 0 var(--torch-wood-light),
+    21px 98px 0 0 var(--torch-wood),
+    14px 105px 0 0 var(--torch-wood-light),
+    21px 105px 0 0 var(--torch-wood),
+    14px 112px 0 0 var(--torch-wood-light),
+    21px 112px 0 0 var(--torch-wood),
+    14px 119px 0 0 var(--torch-wood-light),
+    21px 119px 0 0 var(--torch-wood),
+    14px 126px 0 0 var(--torch-wood-light),
+    21px 126px 0 0 var(--torch-wood),
+    14px 133px 0 0 var(--torch-wood-light),
+    21px 133px 0 0 var(--torch-wood),
+    0px 98px 0 0 var(--torch-iron-light),
+    7px 98px 0 0 var(--torch-iron-light),
+    28px 98px 0 0 var(--torch-iron-light),
+    35px 98px 0 0 var(--torch-iron-light),
+    0px 105px 0 0 var(--torch-iron),
+    7px 105px 0 0 var(--torch-iron),
+    28px 105px 0 0 var(--torch-iron),
+    35px 105px 0 0 var(--torch-iron),
+    0px 112px 0 0 var(--torch-iron),
+    35px 112px 0 0 var(--torch-iron),
+    17px 21px 110px 56px color-mix(in srgb, var(--torch-glow) 34%, transparent),
+    17px 21px 34px 14px color-mix(in srgb, var(--torch-glow) 45%, transparent);
+  }
+  33% {
+    box-shadow:
+    21px 0px 0 0 var(--flame-tip),
+    14px 7px 0 0 var(--flame-tip),
+    21px 7px 0 0 var(--flame-outer),
+    14px 14px 0 0 var(--flame-outer),
+    21px 14px 0 0 var(--flame-mid),
+    28px 14px 0 0 var(--flame-tip),
+    7px 21px 0 0 var(--flame-tip),
+    14px 21px 0 0 var(--flame-mid),
+    21px 21px 0 0 var(--flame-core),
+    28px 21px 0 0 var(--flame-outer),
+    7px 28px 0 0 var(--flame-outer),
+    14px 28px 0 0 var(--flame-core),
+    21px 28px 0 0 var(--flame-core),
+    28px 28px 0 0 var(--flame-mid),
+    7px 35px 0 0 var(--flame-mid),
+    14px 35px 0 0 var(--flame-core),
+    21px 35px 0 0 var(--flame-mid),
+    28px 35px 0 0 var(--flame-outer),
+    7px 42px 0 0 var(--flame-outer),
+    14px 42px 0 0 var(--flame-mid),
+    21px 42px 0 0 var(--flame-outer),
+    28px 42px 0 0 var(--flame-tip),
+    7px 0px 0 0 var(--flame-mid),
+    7px 49px 0 0 var(--torch-cloth),
+    14px 49px 0 0 var(--torch-cloth-light),
+    21px 49px 0 0 var(--torch-cloth),
+    28px 49px 0 0 var(--torch-cloth-light),
+    7px 56px 0 0 var(--torch-cloth-light),
+    14px 56px 0 0 var(--torch-cloth),
+    21px 56px 0 0 var(--torch-cloth-light),
+    28px 56px 0 0 var(--torch-cloth),
+    7px 63px 0 0 var(--torch-cloth),
+    14px 63px 0 0 var(--torch-cloth-light),
+    21px 63px 0 0 var(--torch-cloth),
+    28px 63px 0 0 var(--torch-cloth-light),
+    14px 70px 0 0 var(--torch-wood-light),
+    21px 70px 0 0 var(--torch-wood),
+    14px 77px 0 0 var(--torch-wood-light),
+    21px 77px 0 0 var(--torch-wood),
+    14px 84px 0 0 var(--torch-wood-light),
+    21px 84px 0 0 var(--torch-wood),
+    14px 91px 0 0 var(--torch-wood-light),
+    21px 91px 0 0 var(--torch-wood),
+    14px 98px 0 0 var(--torch-wood-light),
+    21px 98px 0 0 var(--torch-wood),
+    14px 105px 0 0 var(--torch-wood-light),
+    21px 105px 0 0 var(--torch-wood),
+    14px 112px 0 0 var(--torch-wood-light),
+    21px 112px 0 0 var(--torch-wood),
+    14px 119px 0 0 var(--torch-wood-light),
+    21px 119px 0 0 var(--torch-wood),
+    14px 126px 0 0 var(--torch-wood-light),
+    21px 126px 0 0 var(--torch-wood),
+    14px 133px 0 0 var(--torch-wood-light),
+    21px 133px 0 0 var(--torch-wood),
+    0px 98px 0 0 var(--torch-iron-light),
+    7px 98px 0 0 var(--torch-iron-light),
+    28px 98px 0 0 var(--torch-iron-light),
+    35px 98px 0 0 var(--torch-iron-light),
+    0px 105px 0 0 var(--torch-iron),
+    7px 105px 0 0 var(--torch-iron),
+    28px 105px 0 0 var(--torch-iron),
+    35px 105px 0 0 var(--torch-iron),
+    0px 112px 0 0 var(--torch-iron),
+    35px 112px 0 0 var(--torch-iron),
+    17px 21px 124px 62px color-mix(in srgb, var(--torch-glow) 30%, transparent),
+    17px 21px 40px 16px color-mix(in srgb, var(--torch-glow) 40%, transparent);
+  }
+  66% {
+    box-shadow:
+    14px 7px 0 0 var(--flame-tip),
+    14px 14px 0 0 var(--flame-mid),
+    21px 14px 0 0 var(--flame-outer),
+    7px 21px 0 0 var(--flame-outer),
+    14px 21px 0 0 var(--flame-core),
+    21px 21px 0 0 var(--flame-mid),
+    28px 21px 0 0 var(--flame-tip),
+    7px 28px 0 0 var(--flame-mid),
+    14px 28px 0 0 var(--flame-core),
+    21px 28px 0 0 var(--flame-core),
+    28px 28px 0 0 var(--flame-outer),
+    7px 35px 0 0 var(--flame-outer),
+    14px 35px 0 0 var(--flame-mid),
+    21px 35px 0 0 var(--flame-core),
+    28px 35px 0 0 var(--flame-mid),
+    7px 42px 0 0 var(--flame-tip),
+    14px 42px 0 0 var(--flame-outer),
+    21px 42px 0 0 var(--flame-mid),
+    28px 42px 0 0 var(--flame-outer),
+    21px 0px 0 0 var(--flame-mid),
+    0 0 0 0 transparent,
+    0 0 0 0 transparent,
+    0 0 0 0 transparent,
+    7px 49px 0 0 var(--torch-cloth),
+    14px 49px 0 0 var(--torch-cloth-light),
+    21px 49px 0 0 var(--torch-cloth),
+    28px 49px 0 0 var(--torch-cloth-light),
+    7px 56px 0 0 var(--torch-cloth-light),
+    14px 56px 0 0 var(--torch-cloth),
+    21px 56px 0 0 var(--torch-cloth-light),
+    28px 56px 0 0 var(--torch-cloth),
+    7px 63px 0 0 var(--torch-cloth),
+    14px 63px 0 0 var(--torch-cloth-light),
+    21px 63px 0 0 var(--torch-cloth),
+    28px 63px 0 0 var(--torch-cloth-light),
+    14px 70px 0 0 var(--torch-wood-light),
+    21px 70px 0 0 var(--torch-wood),
+    14px 77px 0 0 var(--torch-wood-light),
+    21px 77px 0 0 var(--torch-wood),
+    14px 84px 0 0 var(--torch-wood-light),
+    21px 84px 0 0 var(--torch-wood),
+    14px 91px 0 0 var(--torch-wood-light),
+    21px 91px 0 0 var(--torch-wood),
+    14px 98px 0 0 var(--torch-wood-light),
+    21px 98px 0 0 var(--torch-wood),
+    14px 105px 0 0 var(--torch-wood-light),
+    21px 105px 0 0 var(--torch-wood),
+    14px 112px 0 0 var(--torch-wood-light),
+    21px 112px 0 0 var(--torch-wood),
+    14px 119px 0 0 var(--torch-wood-light),
+    21px 119px 0 0 var(--torch-wood),
+    14px 126px 0 0 var(--torch-wood-light),
+    21px 126px 0 0 var(--torch-wood),
+    14px 133px 0 0 var(--torch-wood-light),
+    21px 133px 0 0 var(--torch-wood),
+    0px 98px 0 0 var(--torch-iron-light),
+    7px 98px 0 0 var(--torch-iron-light),
+    28px 98px 0 0 var(--torch-iron-light),
+    35px 98px 0 0 var(--torch-iron-light),
+    0px 105px 0 0 var(--torch-iron),
+    7px 105px 0 0 var(--torch-iron),
+    28px 105px 0 0 var(--torch-iron),
+    35px 105px 0 0 var(--torch-iron),
+    0px 112px 0 0 var(--torch-iron),
+    35px 112px 0 0 var(--torch-iron),
+    17px 21px 110px 56px color-mix(in srgb, var(--torch-glow) 34%, transparent),
+    17px 21px 34px 14px color-mix(in srgb, var(--torch-glow) 45%, transparent);
+  }
+}
+
+@media (max-width: 860px) {
+  .page-shell > .section:first-child::before,
+  .page-shell > .section:first-child::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-shell > .section:first-child::before,
+  .page-shell > .section:first-child::after {
+    animation: none;
+  }
 }
 
 /* Section heading ------------------------------------------------------ */
@@ -452,8 +1124,10 @@ model-viewer {
   display: flex;
   flex-direction: column;
   background: var(--bg);
-  border: 1px solid var(--border);
+  border: 2px solid var(--border);
   border-radius: var(--radius-lg);
+  /* Carved edge: lit top-left, shaded bottom-right */
+  box-shadow: inset 2px 2px 0 var(--surface-2), inset -2px -2px 0 var(--surface);
   overflow: hidden;
   transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
 }
