@@ -5,10 +5,10 @@
   --surface-2: #f8f3e8;
   --border: #c9b99a;
   --text: #2a2118;
-  --muted: #5c4f40;
+  --muted: #463b2f;
   --accent: #b8651f;
-  /* Text-safe accent: 6.28:1 on bg, 5.55:1 on --surface, 5.58:1 on --accent-soft */
-  --accent-text: #8a4310;
+  /* Text-safe accent: 8.04:1 on bg, 7.09:1 on --surface, 7.14:1 on --accent-soft */
+  --accent-text: #733608;
   --accent-soft: #f2dfc4;
   --shadow: rgba(42, 33, 24, 0.16);
   --header-bg: #2a2119;
@@ -30,7 +30,7 @@
   --temple-kicker: #f6b26b;
   --temple-ember: #e8835a;
   --temple-key: #2c2234;
-  --temple-enter: #e8692e;
+  --temple-enter: #f28a4e;
   --temple-muted: #b9a98f;
   --caution: #ffc21a;
   --caution-ink: #1b1420;
@@ -72,7 +72,7 @@
     --surface-2: #251e17;
     --border: #3a2f24;
     --text: #f1e7d6;
-    --muted: #bfae95;
+    --muted: #d4c5ad;
     --accent: #e89a4a;
     /* 10.23:1 on bg · 9.48:1 on surface · 8.17:1 on accent-soft */
     --accent-text: #f2b36b;
@@ -1535,7 +1535,8 @@ h3 {
 .bullet-list li {
   position: relative;
   padding-left: 1.6rem;
-  color: var(--muted);
+  /* List items are content, not metadata, so they use full-strength text */
+  color: var(--text);
   font-size: 1.02rem;
   line-height: 1.6;
 }
