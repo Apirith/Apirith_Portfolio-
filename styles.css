@@ -726,6 +726,19 @@ model-viewer {
   margin-top: 1.2rem;
 }
 
+.copy-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.button[hidden] {
+  display: none;
+}
+
 .temple-status {
   margin: 0.8rem 0 0;
   color: var(--temple-muted);

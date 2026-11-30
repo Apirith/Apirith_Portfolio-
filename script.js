@@ -100,3 +100,23 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
+
+// Copy-email buttons. A mailto link does nothing on computers without a mail
+// app set up, so the address is also shown and can be copied in one click.
+document.addEventListener("DOMContentLoaded", () => {
+  if (!navigator.clipboard) return;
+  document.querySelectorAll("[data-copy]").forEach((button) => {
+    button.hidden = false;
+    const status = button.parentElement.querySelector(".copy-status");
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy);
+        button.textContent = "Copied";
+        if (status) status.textContent = "Email address copied to the clipboard.";
+      } catch (e) {
+        button.textContent = "Press Ctrl+C to copy";
+      }
+      setTimeout(() => { button.textContent = "Copy email"; if (status) status.textContent = ""; }, 2500);
+    });
+  });
+});
