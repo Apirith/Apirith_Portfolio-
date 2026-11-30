@@ -12,7 +12,7 @@ Hand-written HTML, CSS and vanilla JS across five pages sharing `styles.css` and
 
 An accessibility pass fixed all of these. Don't undo them.
 
-1. **Blue text uses `--accent-text` (`#0a5bb8`), never `--accent` (`#0071e3`).** The bright blue measures 4.31:1 on `--surface` — under the 4.5:1 floor. Compute any new pairing; don't eyeball it.
+1. **Accent text uses `--accent-text` (`#733608`), never `--accent` (`#b8651f`).** The bright orange is for marks only. Body text and list items use `--text`; `--muted` is for captions and metadata. Every text pairing clears 7:1 in both appearances; compute any new one, don't eyeball it.
 2. **Every interactive element is at least 44px tall.** Nav links, footer links and `.button` already are.
 3. **The global `:focus-visible` ring stays.** Never write `outline: none`.
 4. **No state is signalled by color alone.** The current nav item carries `aria-current="page"`, a weight change and an underline bar.

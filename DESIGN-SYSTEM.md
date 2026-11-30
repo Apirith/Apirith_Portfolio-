@@ -29,9 +29,9 @@ Defined once in `:root` in `styles.css`. Never hard-code a hex value in a rule.
 | `--surface-2` | `#f8f3e8` | Inset panels; the lit edge of carved cards | — |
 | `--border` | `#c9b99a` | Dividers, card outlines | non-text only |
 | `--text` | `#2a2118` | Headings, body | 13.67:1 on bg · 12.06:1 on surface |
-| `--muted` | `#5c4f40` | Captions, metadata, secondary prose | 6.86:1 on bg · 6.06:1 on surface |
+| `--muted` | `#463b2f` | Captions, metadata | 9.43:1 on bg · 8.32:1 on surface |
 | `--accent` | `#b8651f` | Non-text marks only (laterite orange) | below floor for text |
-| `--accent-text` | `#8a4310` | Every accent **word**: links, tags | 6.28:1 bg · 5.55:1 surface · 5.58:1 accent-soft |
+| `--accent-text` | `#733608` | Every accent **word**: links, tags | 8.04:1 bg · 7.09:1 surface · 7.14:1 accent-soft |
 | `--accent-soft` | `#f2dfc4` | Tag pill grounds | — |
 | `--header-bg` | `#2a2119` | The carved stone header bar (same in both appearances) | — |
 
@@ -50,7 +50,7 @@ Apple asks for both appearances with no in-app toggle (`dark-mode.md › Best pr
 | `--surface-2` | `#251e17` | Inset panels |
 | `--border` | `#3a2f24` | non-text only |
 | `--text` | `#f1e7d6` | 15.33:1 on bg · 14.21:1 on surface |
-| `--muted` | `#bfae95` | 8.68:1 on bg · 8.04:1 on surface |
+| `--muted` | `#d4c5ad` | 11.08:1 on bg · 10.27:1 on surface |
 | `--accent` | `#e89a4a` | marks only |
 | `--accent-text` | `#f2b36b` | 10.23:1 on bg · 9.48:1 on surface · 8.17:1 on accent-soft |
 | `--accent-soft` | `#33240f` | — |
