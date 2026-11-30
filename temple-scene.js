@@ -8,6 +8,8 @@
 
 
 
+
+
 const VARIANT = 4; // lotus pond
 const CFG = [null,
   { yo: 0, tower: 'face', roots: 1, palms: false, water: '', shafts: false, elephants: false, fallen: false },
@@ -101,14 +103,14 @@ class TempleScene {
       px(cx - w / 2 - 1, y + Math.round(h * 0.28), 2, Math.round(h * 0.6), ST.dk); px(cx + w / 2 - 1, y + Math.round(h * 0.28), 2, Math.round(h * 0.6), ST.dk);
       px(cx - w / 2, y + Math.round(h * 0.8), 2, 3, ST.lt); px(cx + w / 2 - 2, y + Math.round(h * 0.8), 2, 3, ST.lt);
     };
-    const ledges = [];
+    const ledges = [], towerSegs = [];
     const faceTower = (cx, height, bw) => {
       let y = CB; const Hh = height;
       block(cx, y - 7, bw + 10, 7, true); y -= 7;
-      const bh = Math.round(Hh * 0.42); block(cx, y - bh, bw, bh, false); face(cx, y - bh + 5, bw - 8, bh - 7); y -= bh;
+      const bh = Math.round(Hh * 0.42); block(cx, y - bh, bw, bh, false); face(cx, y - bh + 5, bw - 8, bh - 7); towerSegs.push({ cx, top: y - bh, bot: y, w: bw }); y -= bh;
       for (let k = 0; k < 4; k++) {
         const w = Math.round(bw * (0.92 - 0.17 * k)), h = Math.round(Hh * 0.095);
-        block(cx, y - h, w, h, true); px(cx - w / 2 - 2, y - h, w + 4, 2, ST.hi); ledges.push([cx - w / 2 - 1, y - h + 1], [cx + w / 2, y - h + 1]);
+        block(cx, y - h, w, h, true); towerSegs.push({ cx, top: y - h, bot: y, w }); px(cx - w / 2 - 2, y - h, w + 4, 2, ST.hi); ledges.push([cx - w / 2 - 1, y - h + 1], [cx + w / 2, y - h + 1]);
         px(cx - w / 2 - 3, y - h - 2, 2, 2, ST.lt); px(cx + w / 2 + 1, y - h - 2, 2, 2, ST.lt);
         y -= h;
       }
@@ -192,10 +194,19 @@ class TempleScene {
     // naga balustrade
     px(0, BAL, W, 6, ST.mid); px(0, BAL, W, 1, ST.hi); px(0, BAL + 5, W, 1, ST.deep); for (let x = 0; x < W; x += 6) px(x, BAL + 2, 3, 2, ST.lt);
     for (let x = 40; x < 600; x += 26) { px(x, BAL + 6, 6, 10, ST.dk); px(x, BAL + 6, 1, 10, ST.lt); }
+    // Seven-headed naga at each end: the rail rises into a post, a neck, then a fanned hood of heads
     [[22, 1], [618, -1]].forEach(([cx, d]) => {
-      px(cx - 8, BAL - 8, 16, 22, ST.mid); px(cx - 8, BAL - 8, 16, 1, ST.hi);
-      for (let k = 0; k < 7; k++) { const a = Math.PI * (0.12 + k * 0.76 / 6), hx = cx + Math.cos(a) * 16 * d, hy = BAL - 4 - Math.sin(a) * 20; px(hx - 3, hy - 3, 6, 6, ST.mid); px(hx - 2, hy - 3, 4, 1, ST.hi); px(hx - 1 + d, hy - 1, 1, 1, '#1E1A16'); px(hx - 2, hy + 1, 4, 1, ST.dk); }
-      for (let r = 0; r < 18; r += 3) px(cx - 6 + (d < 0 ? 0 : 0), BAL - 6 + r, 12, 1, ST.lt);
+      px(cx - 8, BAL - 4, 16, 18, ST.mid); px(cx - 8, BAL - 4, 16, 1, ST.hi); px(cx - 8, BAL - 4, 2, 18, ST.dk);
+      px(cx - 4, BAL - 10, 8, 8, ST.mid); px(cx - 4, BAL - 10, 2, 8, ST.dk);
+      const bx = cx, by = BAL - 9;
+      for (let r = 2; r <= 19; r++) for (let a = 0.08; a <= 0.92; a += 0.15 / r) { const x = bx + Math.cos(Math.PI * a) * r * d, y = by - Math.sin(Math.PI * a) * r * 1.15; px(x, y, 1, 1, r > 16 ? ST.lt : ST.mid); }
+      for (let k = 0; k < 7; k++) {
+        const a = Math.PI * (0.12 + k * 0.76 / 6), ca = Math.cos(a) * d, sa = Math.sin(a);
+        for (let s = 0.25; s <= 0.9; s += 0.06) px(bx + ca * s * 19, by - sa * s * 22, 1, 1, ST.dk);
+        const hx = bx + ca * 20, hy = by - sa * 23;
+        px(hx - 3, hy - 3, 7, 6, ST.mid); px(hx - 2, hy - 3, 5, 1, ST.hi); px(hx - 3, hy + 2, 7, 1, ST.dk);
+        px(hx - 1 + d, hy - 1, 1, 1, '#1E1A16'); px(hx + 1 + d, hy - 1, 1, 1, '#1E1A16'); px(hx - 1, hy + 1, 3, 1, ST.deep);
+      }
     });
     if (CFG.fallen) [[140, 6], [270, 4], [470, 7], [600, 5]].forEach(([x, s]) => { px(x, BAL - s * 2 - 1, s * 3, s * 2, ST.mid); px(x, BAL - s * 2 - 1, s * 3, 1, ST.hi); px(x + s * 3 - 2, BAL - s * 2 - 1, 2, s * 2, ST.dk); px(x + 2, BAL - s, 3, 2, ST.moss); });
     if (CFG.elephants) {
@@ -262,7 +273,29 @@ class TempleScene {
       rootT([[BX + 20, WB + 4], [BX + 22, WALK + 4], [BX + 10, WALK + 10]], 6, 3); rootT([[BX + 66, WALK + 4], [BX + 80, WALK + 10], [BX + 92, WALK + 12]], 5, 3);
     }
     // Hanging lianas: each loop starts and ends on the same tower or on the wall, never tower to tower
-    if (CFG.tower === 'face') { wood([[196, CB - 120], [208, CB - 92], [220, CB - 122]], 2); wood([[304, CB - 116], [320, CB - 90], [336, CB - 118]], 2); wood([[420, CB - 100], [432, CB - 76], [446, CB - 102]], 2); wood([[532, CB - 90], [544, CB - 66], [556, CB - 92]], 2); }
+    // Woody lianas spiralling round four towers. Each is different: turns, start angle, thickness,
+    // and whether a loose end hangs off. Front passes are drawn; back passes disappear behind the stone.
+    const widthAt = (cx, y) => { const s = towerSegs.find((g) => g.cx === cx && y >= g.top && y < g.bot); return s ? s.w : 0; };
+    const woodWrap = (cx, y0, y1, turns, phase, th, tail) => {
+      let prev = null, last = null;
+      for (let y = y0; y <= y1; y += 0.5) {
+        const w = widthAt(cx, y); if (!w) { prev = null; continue; }
+        const a = phase + ((y - y0) / (y1 - y0)) * turns * Math.PI * 2, x = cx + Math.sin(a) * (w / 2 + 1);
+        if (Math.cos(a) > 0) {
+          if (prev && Math.abs(prev - x) > 1) { const lo = Math.min(prev, x), hi = Math.max(prev, x); px(lo, y - th / 2, hi - lo + 1, th, '#5E4230'); }
+          px(x - th / 2, y - th / 2, th, th, '#6A4A33'); px(x - th / 2, y - th / 2, th, 1, '#94704F'); px(x - th / 2, y + th / 2 - 1, th, 1, '#3E2B1E');
+          if (((y * 2) | 0) % 19 === 0) { px(x + th / 2, y - 2, 3, 2, '#4F8A3A'); px(x + th / 2 + 1, y - 2, 1, 1, '#8FBF5C'); }
+          prev = x; last = [x, y];
+        } else { if (Math.abs(Math.sin(a)) > 0.93) px(x - 1, y - 1, 2, 2, '#3E2B1E'); prev = null; }
+      }
+      if (tail && last) { const dd = tail; wood([[last[0], last[1]], [last[0] + 8 * dd, last[1] + 10], [last[0] + 3 * dd, last[1] + 26]], 2); vine(last[0] + 3 * dd, last[1] + 26, 10); }
+    };
+    if (CFG.tower === 'face') {
+      woodWrap(208, CB - 112, CB - 68, 1.5, 0.2, 3, 1);
+      woodWrap(320, CB - 140, CB - 82, 2.25, 1.3, 4, 0);
+      woodWrap(432, CB - 104, CB - 66, 1.0, 2.6, 3, -1);
+      woodWrap(544, CB - 98, CB - 58, 1.75, 0.6, 2, 1);
+    }
     wood([[150, WT + 2], [176, WT + 22], [200, WT + 2]], 2); wood([[440, WT + 2], [462, WT + 20], [486, WT + 2]], 2);
     vines.forEach(([x, y, l]) => vine(x, y, l * (CFG.roots >= 3 ? 1.3 : 1)));
     for (let i = 0; i < 120; i++) px(R() * W, CB - 1 + R() * 3, 2, 2, R() > 0.5 ? '#3E6B33' : '#5B8F42');
