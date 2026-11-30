@@ -7,6 +7,7 @@
 
 
 
+
 const VARIANT = 4; // lotus pond
 const CFG = [null,
   { yo: 0, tower: 'face', roots: 1, palms: false, water: '', shafts: false, elephants: false, fallen: false },
@@ -140,22 +141,7 @@ class TempleScene {
       root([[x0 - 2, top + 30], [x0 - spread, top + 50], [x0 - spread - 6, bot]], 4); root([[x0, top + 60], [x0 + spread * 1.6, top + 70], [x0 + spread * 2, top + 100]], 3);
     };
     const blob = (bx, by, r) => { for (let yy = -r; yy <= r; yy++) for (let xx = -r; xx <= r; xx++) { const q = (xx * xx + yy * yy) / (r * r); if (q > 1 - R() * 0.18) continue; const sh = yy < -r * 0.3 ? '#3C6E3C' : yy > r * 0.4 ? '#1A3322' : '#2A5230'; px(bx + xx, by + yy, 1, 1, R() > 0.85 ? '#5B8F42' : sh); } };
-    // Ta Prohm style: a silk-cotton tree growing out of the top of the SolidWorks-side tower,
-    // its roots pouring down over the crown, framing the face and gripping the wall below.
-    const TX = 96, TT = CB - (140 - yo * 0.6);
-    const bark = (pts, th) => { const [a, b, d] = pts; [['#4A3324', 1, 1], ['#6E4E37', 0, 0], ['#9A7454', -1, -1]].forEach(([col, ox, oy], li) => { for (let t = 0; t <= 1; t += 0.004) { const x = (1 - t) * (1 - t) * a[0] + 2 * (1 - t) * t * b[0] + t * t * d[0], y = (1 - t) * (1 - t) * a[1] + 2 * (1 - t) * t * b[1] + t * t * d[1]; const s = li === 2 ? 1 : Math.max(2, th * (1 - t * 0.6)); px(x + ox - s / 2, y + oy - s / 2, s, s, col); } }); };
     this.treeRoots = [];
-    if (CFG.roots >= 1 && CFG.tower === 'face') {
-      for (let y = TT - 44; y < TT + 8; y++) { const w = 16 + Math.max(0, (y - (TT - 14)) * 0.9); px(TX - w / 2, y, w, 1, '#6E4E37'); px(TX - w / 2, y, 2, 1, '#4A3324'); px(TX + w / 2 - 2, y, 2, 1, '#9A7454'); if (y % 4 === 0) px(TX - 1, y, 1, 1, '#523927'); }
-      bark([[TX - 2, TT - 30], [TX - 18, TT - 46], [TX - 30, TT - 62]], 6); bark([[TX + 2, TT - 34], [TX + 18, TT - 50], [TX + 30, TT - 64]], 6); bark([[TX, TT - 40], [TX + 2, TT - 60], [TX - 4, TT - 76]], 6);
-      [[TX, TT - 70, 26], [TX - 30, TT - 60, 20], [TX + 30, TT - 62, 20], [TX - 12, TT - 88, 18], [TX + 16, TT - 86, 18], [TX - 44, TT - 48, 12], [TX + 44, TT - 50, 12]].forEach(([bx, by, r]) => blob(bx, by, r));
-      const tierL = (y) => { const k = (CB - 63 - y) / 11; return TX - 20 * (0.92 - 0.17 * Math.max(0, Math.min(3, Math.floor(k)))) - 1; };
-      root([[TX - 3, TT + 4], [TX - 16, TT + 10], [tierL(TT + 30), TT + 30]], 7); root([[tierL(TT + 30), TT + 30], [TX - 22, CB - 60], [TX - 21, CB - 30]], 6); root([[TX - 21, CB - 30], [TX - 23, CB - 14], [TX - 25, CB]], 6);
-      root([[TX + 3, TT + 4], [TX + 16, TT + 10], [2 * TX - tierL(TT + 30), TT + 30]], 7); root([[2 * TX - tierL(TT + 30), TT + 30], [TX + 22, CB - 60], [TX + 21, CB - 30]], 6); root([[TX + 21, CB - 30], [TX + 23, CB - 14], [TX + 25, CB]], 6);
-      root([[TX, TT + 4], [TX - 2, TT + 22], [TX - 8, CB - 60]], 3); root([[TX, TT + 6], [TX + 4, TT + 24], [TX + 9, CB - 58]], 3);
-      root([[TX - 8, CB - 60], [TX - 18, CB - 36], [TX - 10, CB - 10]], 3); root([[TX + 9, CB - 58], [TX + 19, CB - 34], [TX + 10, CB - 10]], 3); root([[TX - 10, CB - 10], [TX, CB - 5], [TX + 10, CB - 10]], 3);
-      this.treeRoots = [[[TX - 25, CB], [TX - 34, WT + 16], [TX - 46, WB]], [[TX + 25, CB], [TX + 34, WT + 18], [TX + 40, WB]], [[TX - 25, CB + 2], [TX - 46, CB + 6], [TX - 60, WT + 30]], [[TX + 25, CB + 2], [TX + 44, CB + 4], [TX + 56, WT + 24]]];
-    }
     if (CFG.roots >= 3) {
       fig(214, CB - 70, WB, 14); fig(548, CB - 100, WALK, 18);
       root([[214, CB - 60], [200, WT + 4], [190, WT]], 4); root([[420, CB - 40], [440, WT], [456, WB]], 4);
@@ -231,7 +217,7 @@ class TempleScene {
     };
     const vines = [[36, CB, 36], [64, CB, 30], [130, CB, 18], [248, CB, 34], [300, CB, 14], [395, CB, 24], [470, CB, 44], [586, CB, 30], [628, CB, 18]];
     ledges.forEach(([x, y], i) => { if (i % 3 === 0) vines.push([x, y, 14 + (i % 4) * 6]); });
-    if (CFG.roots >= 1 && CFG.tower === 'face') vines.push([TX - 30, TT - 50, 26], [TX + 32, TT - 50, 30], [TX - 46, TT - 42, 20], [TX + 46, TT - 44, 18]);
+    if (CFG.roots >= 1 && CFG.tower === 'face') vines.push([28, CB - 92, 30], [88, CB - 98, 26], [14, CB - 122, 22], [104, CB - 96, 18]);
     if (CFG.roots >= 3) vines.push([170, CB, 50], [520, CB, 56], [360, CB, 46], [154, 6, 60], [460, 6, 70]);
     const wood = (pts, th) => { const [a, b, d] = pts; [['#3E2B1E', 1, 1], ['#6A4A33', 0, 0], ['#94704F', -1, -1]].forEach(([col, ox, oy], li) => { for (let t = 0; t <= 1; t += 0.006) { const x = (1 - t) * (1 - t) * a[0] + 2 * (1 - t) * t * b[0] + t * t * d[0], y = (1 - t) * (1 - t) * a[1] + 2 * (1 - t) * t * b[1] + t * t * d[1]; const s = li === 2 ? 1 : th; px(x + ox - s / 2, y + oy - s / 2, s, s, col); } }); };
     const wrapVine = (cx, y0, y1, w, turns, th) => {
@@ -245,7 +231,36 @@ class TempleScene {
       wrapVine(208, CB - 150 + yo * 0.6, CB - 40, 34, 1.5, 2); wrapVine(544, CB - 120 + yo * 0.6, CB - 10, 30, 2, 3); wrapVine(432, CB - 70, CB - 6, 36, 1, 2);
     }
     [40, 264, 488, 600].forEach((x, i) => wrapVine(x, WT, WB, 8, 2 + i % 2, 2));
-    (this.treeRoots || []).forEach((r) => root(r, 5));
+    // Ta Prohm style: a silk-cotton tree sits on the gallery roof beside the SolidWorks gate,
+    // its pale roots pouring down the wall, framing the doorway and spreading over the walkway.
+    if (CFG.roots >= 1 && CFG.tower === 'face') {
+      const BX = 58, RL = '#D3BFA2', RM = '#AE9576', RD = '#6E5A46';
+      const rootT = (pts, t0, t1) => {
+        const [a, b, d] = pts;
+        for (let pass = 0; pass < 3; pass++) for (let s = 0; s <= 1; s += 0.004) {
+          const x = (1 - s) * (1 - s) * a[0] + 2 * (1 - s) * s * b[0] + s * s * d[0], y = (1 - s) * (1 - s) * a[1] + 2 * (1 - s) * s * b[1] + s * s * d[1];
+          const th = t0 + (t1 - t0) * s;
+          if (pass === 0) px(x - th / 2 + 1, y - th / 2 + 1, th, th, RD);
+          else if (pass === 1) px(x - th / 2, y - th / 2, th, th, RM);
+          else { px(x - th / 2, y - th / 2, Math.max(1, th * 0.3), th * 0.8, RL); if (R() > 0.985) px(x, y, 2, 1, ST.moss); }
+        }
+      };
+      rootT([[BX - 4, CB - 58], [BX - 22, CB - 92], [BX - 30, CB - 122]], 11, 5); rootT([[BX + 4, CB - 60], [BX + 22, CB - 96], [BX + 38, CB - 112]], 10, 5); rootT([[BX, CB - 62], [BX - 2, CB - 104], [BX - 6, CB - 140]], 11, 5);
+      for (let y = CB - 66; y < CB + 4; y++) {
+        const k = (y - (CB - 66)) / 70, w = 22 + k * k * 26, x0 = BX - w / 2 + Math.sin(y * 0.08) * 1.5;
+        px(x0, y, w, 1, RM); px(x0, y, 3, 1, RD); px(x0 + w - 3, y, 3, 1, RL);
+        for (let g = 6; g < w - 5; g += 7) { px(x0 + g + Math.round(Math.sin(y * 0.15 + g) * 1.5), y, 2, 1, RL); px(x0 + g + 3 + Math.round(Math.sin(y * 0.15 + g) * 1.5), y, 1, 1, RD); }
+      }
+      [[BX - 2, CB - 128, 30], [BX - 30, CB - 108, 22], [BX + 30, CB - 116, 24], [BX - 12, CB - 156, 24], [BX + 18, CB - 150, 20], [BX - 44, CB - 134, 16], [BX + 50, CB - 100, 14]].forEach(([bx, by, r]) => blob(bx, by, r));
+      rootT([[BX - 14, CB + 2], [BX - 34, WT + 20], [BX - 46, WALK + 4]], 13, 7);
+      rootT([[BX - 4, CB + 4], [BX - 14, WT + 32], [BX - 18, WALK + 2]], 11, 6);
+      rootT([[BX + 8, CB + 4], [BX + 18, WT + 18], [BX + 20, WB + 4]], 11, 7);
+      rootT([[BX + 14, CB + 2], [BX + 46, CB + 16], [BX + 58, WT + 28]], 9, 7); rootT([[BX + 58, WT + 28], [BX + 62, WB - 12], [BX + 66, WALK + 4]], 7, 6);
+      rootT([[BX + 18, CB], [BX + 70, CB + 8], [BX + 90, WT + 30]], 6, 3);
+      rootT([[BX - 18, CB], [BX - 40, CB + 4], [BX - 52, WT + 8]], 7, 4);
+      rootT([[BX - 46, WALK + 4], [BX - 54, WALK + 8], [BX - 62, WALK + 12]], 6, 3); rootT([[BX - 18, WALK + 2], [BX - 26, WALK + 12], [BX - 8, WALK + 16]], 5, 3);
+      rootT([[BX + 20, WB + 4], [BX + 22, WALK + 4], [BX + 10, WALK + 10]], 6, 3); rootT([[BX + 66, WALK + 4], [BX + 80, WALK + 10], [BX + 92, WALK + 12]], 5, 3);
+    }
     // Hanging lianas: each loop starts and ends on the same tower or on the wall, never tower to tower
     if (CFG.tower === 'face') { wood([[196, CB - 120], [208, CB - 92], [220, CB - 122]], 2); wood([[304, CB - 116], [320, CB - 90], [336, CB - 118]], 2); wood([[420, CB - 100], [432, CB - 76], [446, CB - 102]], 2); wood([[532, CB - 90], [544, CB - 66], [556, CB - 92]], 2); }
     wood([[150, WT + 2], [176, WT + 22], [200, WT + 2]], 2); wood([[440, WT + 2], [462, WT + 20], [486, WT + 2]], 2);
