@@ -23,7 +23,7 @@ Nothing below can be guessed.
 
 ## Next build steps
 
-- [ ] Optional: a contact footer on every page (Home and About already carry the links)
+- [ ] Optional: a contact footer on every page (About carries LinkedIn, résumé and email with a copy button)
 - [x] Write the Dana story into `about.html` — the origin chapter the site was designed around
 - [ ] Replace `model.glb` with the real assembly export
 
