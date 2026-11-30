@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Pixelify+Sans:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
@@ -47,21 +47,78 @@
     </header>
 
     <main id="main">
-      <section class="hero dark-section">
+      <section class="temple dark-section" aria-labelledby="temple-title">
         <div class="container">
-          <p class="eyebrow">Designer · Builder · Tinkerer</p>
-          <h1 class="hero-title">
-            Hands for making, logic for solving, and sound for telling the story.
-          </h1>
-          <p class="lede center">
-            I design and build tools, concepts, and creative systems across Solidworks,
-            AI products, and music.
-          </p>
-          <div class="cta-row">
-            <a class="button primary" href="solidworks.html">View Solidworks work</a>
-            <a class="button secondary" href="about.html">About me</a>
+          <div class="temple-scene" data-temple>
+            <canvas class="temple-canvas" width="640" height="360" aria-hidden="true"></canvas>
+            <ul class="temple-gates" aria-label="Gates to each part of the site">
+              <li>
+                <a class="temple-gate" href="solidworks.html" style="--x: 15%" data-name="SolidWorks" data-title="Fallout-inspired smartwatch" data-text="My first SolidWorks project: a retro industrial wearable with drawing sheets and a firmware prototype." aria-label="SolidWorks gate">
+                  <span class="temple-plate">SolidWorks</span>
+                </a>
+              </li>
+              <li>
+                <a class="temple-gate" href="ai.html" style="--x: 32.5%" data-name="AI" data-title="Resume and workflow tools" data-text="Tools that make messy information clearer, faster to use, and easier to act on." aria-label="AI gate">
+                  <span class="temple-plate">AI</span>
+                </a>
+              </li>
+              <li>
+                <a class="temple-gate temple-gate-main" href="about.html" style="--x: 50%" data-name="About" data-title="About me" data-text="I'm a technical project manager who builds the tools I manage." aria-label="About gate" data-home>
+                  <span class="temple-plate">About</span>
+                </a>
+              </li>
+              <li>
+                <a class="temple-gate" href="games.html" style="--x: 67.5%" data-name="Games" data-title="Stormbolt Escape" data-text="A 10 player Roblox chase runner where monsters hunt players through obstacle courses." aria-label="Games gate">
+                  <span class="temple-plate">Games</span>
+                </a>
+              </li>
+              <li>
+                <a class="temple-gate" href="music.html" style="--x: 85%" data-name="Music" data-title="" data-text="This wing is still being built. The music page lists what is planned." aria-label="Music gate, under construction" data-closed>
+                  <span class="temple-plate">Music</span>
+                </a>
+              </li>
+            </ul>
+            <div class="temple-barricade" style="--x: 85%" aria-hidden="true">
+              <span class="temple-barricade-sign">Under<br />construction</span>
+              <span class="temple-barricade-bar"></span>
+            </div>
+            <div class="temple-hero" aria-hidden="true">
+              <svg viewBox="0 0 16 24" shape-rendering="crispEdges" focusable="false"><rect x="3" y="23" width="10" height="1" fill="rgba(0,0,0,.35)"/><rect x="4" y="1" width="8" height="2" fill="#16121A"/><rect x="3" y="2" width="10" height="3" fill="#16121A"/><rect x="3" y="5" width="1" height="3" fill="#16121A"/><rect x="4" y="4" width="8" height="6" fill="#C98E62"/><rect x="4" y="4" width="8" height="1" fill="#16121A"/><rect x="9" y="6" width="1" height="1" fill="#16121A"/><rect x="11" y="6" width="1" height="1" fill="#16121A"/><rect x="4" y="8" width="2" height="2" fill="#A26C48"/><rect x="9" y="9" width="2" height="1" fill="#A26C48"/><rect x="6" y="10" width="4" height="1" fill="#A26C48"/><rect x="3" y="11" width="10" height="6" fill="#E8692E"/><rect x="3" y="11" width="2" height="6" fill="#B44E1E"/><rect x="7" y="11" width="2" height="1" fill="#F4E9D8"/><rect x="1" y="12" width="2" height="5" fill="#E8692E"/><rect x="13" y="12" width="2" height="5" fill="#E8692E"/><rect x="1" y="17" width="2" height="2" fill="#C98E62"/><rect x="13" y="17" width="2" height="2" fill="#C98E62"/><rect x="4" y="17" width="8" height="1" fill="#3A2A20"/><g class="temple-legs-a"><rect x="4" y="18" width="3" height="4" fill="#2F3A5C"/><rect x="9" y="18" width="3" height="4" fill="#222A45"/><rect x="4" y="22" width="3" height="1" fill="#16121A"/><rect x="9" y="22" width="3" height="1" fill="#16121A"/></g><g class="temple-legs-b"><rect x="3" y="18" width="3" height="3" fill="#2F3A5C"/><rect x="10" y="18" width="3" height="4" fill="#222A45"/><rect x="2" y="21" width="4" height="1" fill="#16121A"/><rect x="10" y="22" width="3" height="1" fill="#16121A"/></g></svg>
+            </div>
+            <div class="temple-dialog" role="dialog" aria-labelledby="temple-dialog-title" hidden>
+              <p class="temple-dialog-kicker"></p>
+              <h2 class="temple-dialog-title" id="temple-dialog-title"></h2>
+              <p class="temple-dialog-text"></p>
+              <div class="temple-dialog-actions">
+                <a class="button primary temple-dialog-link" href="about.html">Step inside</a>
+                <button class="button secondary temple-dialog-close" type="button">Back outside</button>
+              </div>
+            </div>
           </div>
 
+          <div class="temple-bar">
+            <h1 class="temple-title" id="temple-title">
+              Hands for making, logic for solving, and sound for telling the story.
+            </h1>
+            <div class="temple-controls" data-js-only hidden>
+              <button class="temple-key" type="button" data-temple-left aria-label="Walk left">◀</button>
+              <button class="temple-key" type="button" data-temple-right aria-label="Walk right">▶</button>
+              <button class="temple-key temple-key-enter" type="button" data-temple-enter>Enter</button>
+            </div>
+          </div>
+          <p class="temple-status" data-js-only hidden>
+            Click a gate, or walk with the arrows and press Enter. Standing at: <span data-temple-here>About</span>.
+            Temple time <span data-temple-clock></span> in New York.
+          </p>
+        </div>
+      </section>
+
+      <section class="section dark-section bench-section">
+        <div class="container">
+          <div class="section-heading reveal">
+            <h2>On the bench: a Fallout-inspired smartwatch</h2>
+            <p class="lede">Modeled in SolidWorks, now becoming a working prototype.</p>
+          </div>
           <div class="hero-viewer-wrap">
             <model-viewer
               src="assets/cad/fallout-smartwatch/model.glb"
@@ -76,19 +133,22 @@
               environment-image="neutral"
               camera-orbit="35deg 72deg 105%"
               interaction-prompt="none"
+              loading="lazy"
             ></model-viewer>
-            <p class="hero-viewer-hint">Drag to rotate — Fallout inspired smartwatch, modeled in SolidWorks</p>
+            <p class="hero-viewer-hint">Drag to rotate. Fallout-inspired smartwatch, modeled in SolidWorks.</p>
           </div>
-
           <div class="hero-panel">
             <div class="mini-card accent">
               <span class="card-label">Current focus</span>
-              <strong>Fallout inspired smartwatch</strong>
+              <strong>Fallout-inspired smartwatch</strong>
             </div>
             <div class="mini-card">
               <span class="card-label">Selected tools</span>
               <strong>SolidWorks · Python · LMMS</strong>
             </div>
+          </div>
+          <div class="cta-row">
+            <a class="button primary" href="solidworks.html">See the SolidWorks work</a>
           </div>
         </div>
       </section>
@@ -166,5 +226,7 @@
     </main>
 
     <script src="script.js"></script>
+    <script src="temple-scene.js"></script>
+    <script src="temple.js"></script>
   </body>
 </html>

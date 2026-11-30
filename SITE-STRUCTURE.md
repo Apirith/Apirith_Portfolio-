@@ -6,11 +6,13 @@ Five pages, flat. No page is more than one click from any other, because the sam
 
 | Page | File | Job |
 |---|---|---|
-| Home | `index.html` | Say who he is, show the one thing worth seeing, point at the three lanes |
+| Home | `index.html` | A pixel-art Bayon temple: each gate is a link to one page, and you can walk the character to it. Then the 3D smartwatch and the work cards |
 | About | `about.html` | The longer story and the through-line between the lanes |
 | CAD | `cad.html` | SolidWorks work, growing over time |
 | AI | `ai.html` | Shipped AI and product work |
 | Music | `music.html` | Tracks, remixes, and the YouTube channel |
+
+The home scene is drawn by `temple-scene.js` and run by `temple.js`; both load on the home page only. Every gate is a plain link first, so the site works with JavaScript off.
 
 Flat beats nested here. There isn't enough work yet for a category page to need sub-pages, and a person landing from a résumé link should be able to see everything without learning a hierarchy first.
 

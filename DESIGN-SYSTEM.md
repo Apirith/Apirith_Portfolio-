@@ -20,21 +20,22 @@ Four decisions that everything else follows from.
 
 Defined once in `:root` in `styles.css`. Never hard-code a hex value in a rule.
 
-### Light (default)
+### Light (default): sandstone
 
 | Token | Value | Role | Contrast |
 |---|---|---|---|
-| `--bg` | `#ffffff` | Page ground | — |
-| `--surface` | `#f5f5f7` | Alternating sections, cards | — |
-| `--surface-2` | `#fbfbfd` | Inset panels inside a card | — |
-| `--border` | `#d2d2d7` | Dividers, card outlines | 1.5:1 — non-text only |
-| `--text` | `#1d1d1f` | Headings, body | 16.8:1 on white |
-| `--muted` | `#6e6e73` | Captions, metadata, secondary prose | 5.07:1 on white, 4.66:1 on `--surface` |
-| `--accent` | `#0071e3` | Non-text marks only: bullets, rules, fills | 4.7:1 on white — below floor on tinted grounds |
-| `--accent-text` | `#0a5bb8` | Every blue **word**: links, eyebrows, tags, active nav | 6.56:1 white · 6.02:1 surface · 5.72:1 accent-soft |
-| `--accent-soft` | `#e8f0fe` | Tag pill grounds | — |
-| `--header-bg` | `rgba(255, 255, 255, 0.8)` | Sticky header ground, blurred | — |
-| `--header-border` | `rgba(0, 0, 0, 0.06)` | Header bottom hairline | non-text only |
+| `--bg` | `#f4eee1` | Page ground | — |
+| `--surface` | `#eae0cc` | Alternating sections, cards | — |
+| `--surface-2` | `#f8f3e8` | Inset panels; the lit edge of carved cards | — |
+| `--border` | `#c9b99a` | Dividers, card outlines | non-text only |
+| `--text` | `#2a2118` | Headings, body | 13.67:1 on bg · 12.06:1 on surface |
+| `--muted` | `#5c4f40` | Captions, metadata, secondary prose | 6.86:1 on bg · 6.06:1 on surface |
+| `--accent` | `#b8651f` | Non-text marks only (laterite orange) | below floor for text |
+| `--accent-text` | `#8a4310` | Every accent **word**: links, tags | 6.28:1 bg · 5.55:1 surface · 5.58:1 accent-soft |
+| `--accent-soft` | `#f2dfc4` | Tag pill grounds | — |
+| `--header-bg` | `#2a2119` | The carved stone header bar (same in both appearances) | — |
+
+The `--temple-*` tokens belong to the always-dark chrome: the header bar, the home scene and the gate halls. They don't change with the OS appearance. Key pairings, computed: `--temple-ink` on `--temple-bar` 12.56:1 · `--temple-gold` on `--temple-bar` 12.61:1 · `--temple-plate-ink` on `--temple-plate` 9.16:1 · `--caution-ink` on `--caution` 11.12:1 · `--temple-dialog-text` on `--temple-dialog` 12.92:1 · `--temple-kicker` on `--temple-dialog` 9.85:1 · `--temple-muted` on `--temple-night` 8.33:1.
 
 The `--accent` / `--accent-text` split is the one non-obvious rule here, and it exists because `#0071e3` measures 4.31:1 on `--surface` and 4.10:1 on `--accent-soft` — both under the 4.5:1 minimum. Bright blue for marks, dark blue for words.
 
@@ -44,18 +45,16 @@ Apple asks for both appearances with no in-app toggle (`dark-mode.md › Best pr
 
 | Token | Value | Contrast |
 |---|---|---|
-| `--bg` | `#101114` | — |
-| `--surface` | `#191b1f` | — |
-| `--surface-2` | `#1c1f24` | Inset panels inside a card. `--muted` on it: 6.84:1 |
-| `--border` | `#2c2f35` | non-text only |
-| `--text` | `#f2f3f5` | 17.0:1 on bg · 15.5:1 on surface |
-| `--muted` | `#a2a7b0` | 7.81:1 on bg · 7.14:1 on surface |
-| `--accent` | `#4da3ff` | marks only |
-| `--accent-text` | `#6fb6ff` | 8.82:1 on bg · 8.06:1 on surface · 7.28:1 on accent-soft |
-| `--accent-soft` | `#16243a` | — |
-| `--header-bg` | `rgba(16, 17, 20, 0.72)` | Sticky header ground, blurred |
-| `--header-border` | `rgba(255, 255, 255, 0.08)` | Header bottom hairline |
-| `--shadow` | `rgba(0, 0, 0, 0.5)` | Card hover shadows read against dark surfaces |
+| `--bg` | `#15110d` | — |
+| `--surface` | `#1f1913` | — |
+| `--surface-2` | `#251e17` | Inset panels |
+| `--border` | `#3a2f24` | non-text only |
+| `--text` | `#f1e7d6` | 15.33:1 on bg · 14.21:1 on surface |
+| `--muted` | `#bfae95` | 8.68:1 on bg · 8.04:1 on surface |
+| `--accent` | `#e89a4a` | marks only |
+| `--accent-text` | `#f2b36b` | 10.23:1 on bg · 9.48:1 on surface · 8.17:1 on accent-soft |
+| `--accent-soft` | `#33240f` | — |
+| `--shadow` | `rgba(0, 0, 0, 0.5)` | Card shadows read against dark surfaces |
 
 Two tokens are deliberately constant across both appearances, because they belong to elements that are already dark (or already light) regardless of OS setting, and re-tinting them would fight their own content:
 
@@ -66,7 +65,7 @@ The home hero was already dark in both appearances, so it needed no dark variant
 
 ## 3. Typography
 
-Manrope carries everything. JetBrains Mono is reserved for CAD dimensions and sheet captions, where a technical-drawing voice is true to the content rather than decorative. Two faces is the limit — `typography.md › Conveying hierarchy`: "Minimize the number of typefaces you use."
+Manrope carries everything you read. JetBrains Mono is reserved for CAD dimensions and sheet captions, where a technical-drawing voice is true to the content rather than decorative. Pixelify Sans is the temple's voice and is limited to game chrome: the nav, gate name plates, the home scene's controls and dialog labels. It never sets body copy. Three faces is the limit — `typography.md › Conveying hierarchy`: "Minimize the number of typefaces you use."
 
 | Role | Size | Weight | Notes |
 |---|---|---|---|
@@ -82,7 +81,7 @@ Manrope carries everything. JetBrains Mono is reserved for CAD dimensions and sh
 
 Nothing renders below `0.78rem` (12.5px). Apple's floor for custom desktop type is 10pt and 11pt on mobile (`accessibility.md › Vision`); uppercase tracked-out text needs more than the floor to stay readable, which is why the small labels sit at 12.5px rather than the 10.9px they started at. No weight below 400 at any size — "avoid Ultralight, Thin, and Light font weights" (`typography.md › Ensuring legibility`).
 
-Only the weights actually used are requested from Google Fonts: Manrope 400/500/600/700/800, JetBrains Mono 400/500.
+Only the weights actually used are requested from Google Fonts: Manrope 400/500/600/700/800, JetBrains Mono 400/500, Pixelify Sans 400/500/700.
 
 ## 4. Space and shape
 
@@ -91,10 +90,9 @@ Only the weights actually used are requested from Google Fonts: Manrope 400/500/
 | `--max-width` | `1240px` | Container ceiling |
 | Container gutter | `1.5rem`, `1rem` under 420px | Never less |
 | Section rhythm | `clamp(4rem, 9vw, 8rem)` | Vertical padding, top and bottom |
-| `--radius-lg` | `28px` | Cards, panels |
-| `--radius-md` | `18px` | Images inside cards, mini-cards |
-| `--radius-sm` | `12px` | Thumbnails, chips |
-| Pill | `999px` | Buttons, tags, nav items |
+| `--radius-lg` | `6px` | Cards, panels: cut stone, not pills |
+| `--radius-md` | `4px` | Images inside cards, mini-cards |
+| `--radius-sm` | `3px` | Buttons, nav items, thumbnails, chips |
 
 Grids use `repeat(auto-fit, minmax(290px, 1fr))` rather than fixed column counts, so a three-up row becomes two and then one without a breakpoint for each step.
 
@@ -112,6 +110,8 @@ Grids use `repeat(auto-fit, minmax(290px, 1fr))` rather than fixed column counts
 | `.spec-strip` | Real numbers from the drawing | Only real values, never rounded for looks |
 | `.project-tags` | Component names | `--accent-text` on `--accent-soft` |
 | `.music-note`, `.bullet-list`, `.split-layout`, `.mini-card` | Supporting blocks | — |
+| `.temple` / `.temple-scene` | Home page scene: pixel canvas, five gates, a walking character, a dialog | Gates are real links, so it works with JS off. `temple-scene.js` draws, `temple.js` handles walking. Sky follows New York time; `?sky=day|golden|night` previews. A gate with nothing behind it carries `data-closed` and a barricade |
+| Gate hall | First `.section` inside `.page-shell` | Dark stone, the eyebrow becomes a carved plate, two torches. CSS only |
 | `.reveal` | Fade-and-rise on scroll | Off under Reduce Motion; `<noscript>` un-hides it |
 | `.skip-link` | First focusable element on every page | Jumps to `#main` |
 
@@ -122,6 +122,7 @@ Every interactive element is at least 44px tall. Apple's desktop minimum is 28×
 One idea: motion confirms, it never performs. `motion.md › Best practices`: "Add motion purposefully, supporting the experience without overshadowing it."
 
 - Easing is `cubic-bezier(0.22, 1, 0.36, 1)` everywhere; 0.35s for hover, 0.9s for the scroll reveal.
+- The home scene is the second deliberate moment: the sky drifts and the character walks. It pauses when off screen or in a hidden tab, and under Reduce Motion the sky is drawn once and walking is instant.
 - The one deliberate moment is the 3D smartwatch: it turns slowly on its own until touched, then follows the pointer. It earns the exception because rotating the object *is* the content.
 - Hover lifts are 1–4px. Anything larger reads as a bounce.
 - `prefers-reduced-motion: reduce` collapses transitions to nothing, stops the model's idle spin (handled in `script.js`), and cancels hover transforms. Motion is never the only carrier of meaning.
