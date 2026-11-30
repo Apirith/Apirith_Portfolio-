@@ -111,7 +111,7 @@ Grids use `repeat(auto-fit, minmax(290px, 1fr))` rather than fixed column counts
 | `.project-tags` | Component names | `--accent-text` on `--accent-soft` |
 | `.music-note`, `.bullet-list`, `.split-layout`, `.mini-card` | Supporting blocks | — |
 | `.temple` / `.temple-scene` | Home page scene: pixel canvas, five gates, a walking character, a dialog | Gates are real links, so it works with JS off. `temple-scene.js` draws, `temple.js` handles walking. Sky follows New York time; `?sky=day|golden|night` previews. A gate with nothing behind it carries `data-closed` and a barricade |
-| Gate hall | First `.section` inside `.page-shell` | Dark stone, the eyebrow becomes a carved plate, two torches. CSS only |
+| Gate hall | First `.section` inside `.page-shell` | Dark stone, the eyebrow becomes a carved plate, two pixel-art wall torches (box-shadow sprites, three flicker frames, still under Reduce Motion). CSS only, hidden under 860px |
 | `.reveal` | Fade-and-rise on scroll | Off under Reduce Motion; `<noscript>` un-hides it |
 | `.skip-link` | First focusable element on every page | Jumps to `#main` |
 

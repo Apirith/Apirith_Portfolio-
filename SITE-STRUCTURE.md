@@ -6,7 +6,7 @@ Five pages, flat. No page is more than one click from any other, because the sam
 
 | Page | File | Job |
 |---|---|---|
-| Home | `index.html` | A pixel-art Bayon temple: each gate is a link to one page, and you can walk the character to it. Then the 3D smartwatch and the work cards |
+| Home | `index.html` | A pixel-art Bayon temple and nothing else: each gate is a link to one page, and you can walk the character to it |
 | About | `about.html` | The longer story and the through-line between the lanes |
 | CAD | `cad.html` | SolidWorks work, growing over time |
 | AI | `ai.html` | Shipped AI and product work |

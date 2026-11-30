@@ -34,6 +34,17 @@
   --temple-muted: #b9a98f;
   --caution: #ffc21a;
   --caution-ink: #1b1420;
+  --torch-wood: #7a4f2b;
+  --torch-wood-light: #a06a3b;
+  --torch-cloth: #4a3826;
+  --torch-cloth-light: #6b5238;
+  --torch-iron: #2e2b2c;
+  --torch-iron-light: #4c4746;
+  --flame-tip: #c8361a;
+  --flame-outer: #ef6f22;
+  --flame-mid: #ffa630;
+  --flame-core: #fff0a0;
+  --torch-glow: #ff9a3c;
   /* Text sitting on the always-light thumbnail gradients; stays fixed in dark mode */
   --thumb-ink: #1d1d1f;
 
@@ -458,6 +469,8 @@ model-viewer {
    the character stands on the walkway in front. */
 
 .temple {
+  /* The home page is only the temple, so it fills the window under the header */
+  min-height: calc(100vh - 56px);
   padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(2.5rem, 5vw, 4rem);
   background: var(--temple-night);
 }
@@ -767,32 +780,309 @@ model-viewer {
   letter-spacing: 0.04em;
 }
 
-/* Torches either side of the hall */
+/* Torches: pixel-art wall torches, Minecraft by way of Indiana Jones.
+   Each pseudo-element is one 7px pixel; box-shadows paint the torch: flame,
+   cloth wrap, wooden handle and an iron wall bracket. Three flame frames
+   swap in steps so it flickers like a sprite. */
 .page-shell > .section:first-child::before,
 .page-shell > .section:first-child::after {
   content: "";
   position: absolute;
-  top: 3.5rem;
-  width: 14px;
-  height: 22px;
-  background: var(--temple-glow);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--temple-glow) 35%, transparent), 0 0 40px 16px color-mix(in srgb, var(--temple-glow) 30%, transparent);
-  transform-origin: bottom;
-  animation: torch 600ms steps(3) infinite;
+  top: 3rem;
+  width: 7px;
+  height: 7px;
+  background: transparent;
+  box-shadow:
+    14px 0px 0 0 var(--flame-tip),
+    14px 7px 0 0 var(--flame-outer),
+    21px 7px 0 0 var(--flame-tip),
+    7px 14px 0 0 var(--flame-tip),
+    14px 14px 0 0 var(--flame-mid),
+    21px 14px 0 0 var(--flame-outer),
+    7px 21px 0 0 var(--flame-outer),
+    14px 21px 0 0 var(--flame-core),
+    21px 21px 0 0 var(--flame-mid),
+    28px 21px 0 0 var(--flame-tip),
+    7px 28px 0 0 var(--flame-mid),
+    14px 28px 0 0 var(--flame-core),
+    21px 28px 0 0 var(--flame-core),
+    28px 28px 0 0 var(--flame-outer),
+    7px 35px 0 0 var(--flame-outer),
+    14px 35px 0 0 var(--flame-mid),
+    21px 35px 0 0 var(--flame-core),
+    28px 35px 0 0 var(--flame-mid),
+    7px 42px 0 0 var(--flame-tip),
+    14px 42px 0 0 var(--flame-outer),
+    21px 42px 0 0 var(--flame-mid),
+    28px 42px 0 0 var(--flame-outer),
+    28px 7px 0 0 var(--flame-mid),
+    7px 49px 0 0 var(--torch-cloth),
+    14px 49px 0 0 var(--torch-cloth-light),
+    21px 49px 0 0 var(--torch-cloth),
+    28px 49px 0 0 var(--torch-cloth-light),
+    7px 56px 0 0 var(--torch-cloth-light),
+    14px 56px 0 0 var(--torch-cloth),
+    21px 56px 0 0 var(--torch-cloth-light),
+    28px 56px 0 0 var(--torch-cloth),
+    7px 63px 0 0 var(--torch-cloth),
+    14px 63px 0 0 var(--torch-cloth-light),
+    21px 63px 0 0 var(--torch-cloth),
+    28px 63px 0 0 var(--torch-cloth-light),
+    14px 70px 0 0 var(--torch-wood-light),
+    21px 70px 0 0 var(--torch-wood),
+    14px 77px 0 0 var(--torch-wood-light),
+    21px 77px 0 0 var(--torch-wood),
+    14px 84px 0 0 var(--torch-wood-light),
+    21px 84px 0 0 var(--torch-wood),
+    14px 91px 0 0 var(--torch-wood-light),
+    21px 91px 0 0 var(--torch-wood),
+    14px 98px 0 0 var(--torch-wood-light),
+    21px 98px 0 0 var(--torch-wood),
+    14px 105px 0 0 var(--torch-wood-light),
+    21px 105px 0 0 var(--torch-wood),
+    14px 112px 0 0 var(--torch-wood-light),
+    21px 112px 0 0 var(--torch-wood),
+    14px 119px 0 0 var(--torch-wood-light),
+    21px 119px 0 0 var(--torch-wood),
+    14px 126px 0 0 var(--torch-wood-light),
+    21px 126px 0 0 var(--torch-wood),
+    14px 133px 0 0 var(--torch-wood-light),
+    21px 133px 0 0 var(--torch-wood),
+    0px 98px 0 0 var(--torch-iron-light),
+    7px 98px 0 0 var(--torch-iron-light),
+    28px 98px 0 0 var(--torch-iron-light),
+    35px 98px 0 0 var(--torch-iron-light),
+    0px 105px 0 0 var(--torch-iron),
+    7px 105px 0 0 var(--torch-iron),
+    28px 105px 0 0 var(--torch-iron),
+    35px 105px 0 0 var(--torch-iron),
+    0px 112px 0 0 var(--torch-iron),
+    35px 112px 0 0 var(--torch-iron),
+    17px 21px 110px 56px color-mix(in srgb, var(--torch-glow) 34%, transparent),
+    17px 21px 34px 14px color-mix(in srgb, var(--torch-glow) 45%, transparent);
+  animation: torch-flicker 450ms steps(1) infinite;
 }
 
 .page-shell > .section:first-child::before {
-  left: clamp(1rem, 6vw, 5rem);
+  left: clamp(1.5rem, 6vw, 5rem);
 }
 
 .page-shell > .section:first-child::after {
-  right: clamp(1rem, 6vw, 5rem);
+  right: calc(clamp(1.5rem, 6vw, 5rem) + 35px);
+  animation-delay: -220ms;
 }
 
-@keyframes torch {
-  0% { transform: scaleY(1); }
-  33% { transform: scaleY(0.82) translateX(1px); }
-  66% { transform: scaleY(1.1); }
+@keyframes torch-flicker {
+  0% {
+    box-shadow:
+    14px 0px 0 0 var(--flame-tip),
+    14px 7px 0 0 var(--flame-outer),
+    21px 7px 0 0 var(--flame-tip),
+    7px 14px 0 0 var(--flame-tip),
+    14px 14px 0 0 var(--flame-mid),
+    21px 14px 0 0 var(--flame-outer),
+    7px 21px 0 0 var(--flame-outer),
+    14px 21px 0 0 var(--flame-core),
+    21px 21px 0 0 var(--flame-mid),
+    28px 21px 0 0 var(--flame-tip),
+    7px 28px 0 0 var(--flame-mid),
+    14px 28px 0 0 var(--flame-core),
+    21px 28px 0 0 var(--flame-core),
+    28px 28px 0 0 var(--flame-outer),
+    7px 35px 0 0 var(--flame-outer),
+    14px 35px 0 0 var(--flame-mid),
+    21px 35px 0 0 var(--flame-core),
+    28px 35px 0 0 var(--flame-mid),
+    7px 42px 0 0 var(--flame-tip),
+    14px 42px 0 0 var(--flame-outer),
+    21px 42px 0 0 var(--flame-mid),
+    28px 42px 0 0 var(--flame-outer),
+    28px 7px 0 0 var(--flame-mid),
+    7px 49px 0 0 var(--torch-cloth),
+    14px 49px 0 0 var(--torch-cloth-light),
+    21px 49px 0 0 var(--torch-cloth),
+    28px 49px 0 0 var(--torch-cloth-light),
+    7px 56px 0 0 var(--torch-cloth-light),
+    14px 56px 0 0 var(--torch-cloth),
+    21px 56px 0 0 var(--torch-cloth-light),
+    28px 56px 0 0 var(--torch-cloth),
+    7px 63px 0 0 var(--torch-cloth),
+    14px 63px 0 0 var(--torch-cloth-light),
+    21px 63px 0 0 var(--torch-cloth),
+    28px 63px 0 0 var(--torch-cloth-light),
+    14px 70px 0 0 var(--torch-wood-light),
+    21px 70px 0 0 var(--torch-wood),
+    14px 77px 0 0 var(--torch-wood-light),
+    21px 77px 0 0 var(--torch-wood),
+    14px 84px 0 0 var(--torch-wood-light),
+    21px 84px 0 0 var(--torch-wood),
+    14px 91px 0 0 var(--torch-wood-light),
+    21px 91px 0 0 var(--torch-wood),
+    14px 98px 0 0 var(--torch-wood-light),
+    21px 98px 0 0 var(--torch-wood),
+    14px 105px 0 0 var(--torch-wood-light),
+    21px 105px 0 0 var(--torch-wood),
+    14px 112px 0 0 var(--torch-wood-light),
+    21px 112px 0 0 var(--torch-wood),
+    14px 119px 0 0 var(--torch-wood-light),
+    21px 119px 0 0 var(--torch-wood),
+    14px 126px 0 0 var(--torch-wood-light),
+    21px 126px 0 0 var(--torch-wood),
+    14px 133px 0 0 var(--torch-wood-light),
+    21px 133px 0 0 var(--torch-wood),
+    0px 98px 0 0 var(--torch-iron-light),
+    7px 98px 0 0 var(--torch-iron-light),
+    28px 98px 0 0 var(--torch-iron-light),
+    35px 98px 0 0 var(--torch-iron-light),
+    0px 105px 0 0 var(--torch-iron),
+    7px 105px 0 0 var(--torch-iron),
+    28px 105px 0 0 var(--torch-iron),
+    35px 105px 0 0 var(--torch-iron),
+    0px 112px 0 0 var(--torch-iron),
+    35px 112px 0 0 var(--torch-iron),
+    17px 21px 110px 56px color-mix(in srgb, var(--torch-glow) 34%, transparent),
+    17px 21px 34px 14px color-mix(in srgb, var(--torch-glow) 45%, transparent);
+  }
+  33% {
+    box-shadow:
+    21px 0px 0 0 var(--flame-tip),
+    14px 7px 0 0 var(--flame-tip),
+    21px 7px 0 0 var(--flame-outer),
+    14px 14px 0 0 var(--flame-outer),
+    21px 14px 0 0 var(--flame-mid),
+    28px 14px 0 0 var(--flame-tip),
+    7px 21px 0 0 var(--flame-tip),
+    14px 21px 0 0 var(--flame-mid),
+    21px 21px 0 0 var(--flame-core),
+    28px 21px 0 0 var(--flame-outer),
+    7px 28px 0 0 var(--flame-outer),
+    14px 28px 0 0 var(--flame-core),
+    21px 28px 0 0 var(--flame-core),
+    28px 28px 0 0 var(--flame-mid),
+    7px 35px 0 0 var(--flame-mid),
+    14px 35px 0 0 var(--flame-core),
+    21px 35px 0 0 var(--flame-mid),
+    28px 35px 0 0 var(--flame-outer),
+    7px 42px 0 0 var(--flame-outer),
+    14px 42px 0 0 var(--flame-mid),
+    21px 42px 0 0 var(--flame-outer),
+    28px 42px 0 0 var(--flame-tip),
+    7px 0px 0 0 var(--flame-mid),
+    7px 49px 0 0 var(--torch-cloth),
+    14px 49px 0 0 var(--torch-cloth-light),
+    21px 49px 0 0 var(--torch-cloth),
+    28px 49px 0 0 var(--torch-cloth-light),
+    7px 56px 0 0 var(--torch-cloth-light),
+    14px 56px 0 0 var(--torch-cloth),
+    21px 56px 0 0 var(--torch-cloth-light),
+    28px 56px 0 0 var(--torch-cloth),
+    7px 63px 0 0 var(--torch-cloth),
+    14px 63px 0 0 var(--torch-cloth-light),
+    21px 63px 0 0 var(--torch-cloth),
+    28px 63px 0 0 var(--torch-cloth-light),
+    14px 70px 0 0 var(--torch-wood-light),
+    21px 70px 0 0 var(--torch-wood),
+    14px 77px 0 0 var(--torch-wood-light),
+    21px 77px 0 0 var(--torch-wood),
+    14px 84px 0 0 var(--torch-wood-light),
+    21px 84px 0 0 var(--torch-wood),
+    14px 91px 0 0 var(--torch-wood-light),
+    21px 91px 0 0 var(--torch-wood),
+    14px 98px 0 0 var(--torch-wood-light),
+    21px 98px 0 0 var(--torch-wood),
+    14px 105px 0 0 var(--torch-wood-light),
+    21px 105px 0 0 var(--torch-wood),
+    14px 112px 0 0 var(--torch-wood-light),
+    21px 112px 0 0 var(--torch-wood),
+    14px 119px 0 0 var(--torch-wood-light),
+    21px 119px 0 0 var(--torch-wood),
+    14px 126px 0 0 var(--torch-wood-light),
+    21px 126px 0 0 var(--torch-wood),
+    14px 133px 0 0 var(--torch-wood-light),
+    21px 133px 0 0 var(--torch-wood),
+    0px 98px 0 0 var(--torch-iron-light),
+    7px 98px 0 0 var(--torch-iron-light),
+    28px 98px 0 0 var(--torch-iron-light),
+    35px 98px 0 0 var(--torch-iron-light),
+    0px 105px 0 0 var(--torch-iron),
+    7px 105px 0 0 var(--torch-iron),
+    28px 105px 0 0 var(--torch-iron),
+    35px 105px 0 0 var(--torch-iron),
+    0px 112px 0 0 var(--torch-iron),
+    35px 112px 0 0 var(--torch-iron),
+    17px 21px 124px 62px color-mix(in srgb, var(--torch-glow) 30%, transparent),
+    17px 21px 40px 16px color-mix(in srgb, var(--torch-glow) 40%, transparent);
+  }
+  66% {
+    box-shadow:
+    14px 7px 0 0 var(--flame-tip),
+    14px 14px 0 0 var(--flame-mid),
+    21px 14px 0 0 var(--flame-outer),
+    7px 21px 0 0 var(--flame-outer),
+    14px 21px 0 0 var(--flame-core),
+    21px 21px 0 0 var(--flame-mid),
+    28px 21px 0 0 var(--flame-tip),
+    7px 28px 0 0 var(--flame-mid),
+    14px 28px 0 0 var(--flame-core),
+    21px 28px 0 0 var(--flame-core),
+    28px 28px 0 0 var(--flame-outer),
+    7px 35px 0 0 var(--flame-outer),
+    14px 35px 0 0 var(--flame-mid),
+    21px 35px 0 0 var(--flame-core),
+    28px 35px 0 0 var(--flame-mid),
+    7px 42px 0 0 var(--flame-tip),
+    14px 42px 0 0 var(--flame-outer),
+    21px 42px 0 0 var(--flame-mid),
+    28px 42px 0 0 var(--flame-outer),
+    21px 0px 0 0 var(--flame-mid),
+    0 0 0 0 transparent,
+    0 0 0 0 transparent,
+    0 0 0 0 transparent,
+    7px 49px 0 0 var(--torch-cloth),
+    14px 49px 0 0 var(--torch-cloth-light),
+    21px 49px 0 0 var(--torch-cloth),
+    28px 49px 0 0 var(--torch-cloth-light),
+    7px 56px 0 0 var(--torch-cloth-light),
+    14px 56px 0 0 var(--torch-cloth),
+    21px 56px 0 0 var(--torch-cloth-light),
+    28px 56px 0 0 var(--torch-cloth),
+    7px 63px 0 0 var(--torch-cloth),
+    14px 63px 0 0 var(--torch-cloth-light),
+    21px 63px 0 0 var(--torch-cloth),
+    28px 63px 0 0 var(--torch-cloth-light),
+    14px 70px 0 0 var(--torch-wood-light),
+    21px 70px 0 0 var(--torch-wood),
+    14px 77px 0 0 var(--torch-wood-light),
+    21px 77px 0 0 var(--torch-wood),
+    14px 84px 0 0 var(--torch-wood-light),
+    21px 84px 0 0 var(--torch-wood),
+    14px 91px 0 0 var(--torch-wood-light),
+    21px 91px 0 0 var(--torch-wood),
+    14px 98px 0 0 var(--torch-wood-light),
+    21px 98px 0 0 var(--torch-wood),
+    14px 105px 0 0 var(--torch-wood-light),
+    21px 105px 0 0 var(--torch-wood),
+    14px 112px 0 0 var(--torch-wood-light),
+    21px 112px 0 0 var(--torch-wood),
+    14px 119px 0 0 var(--torch-wood-light),
+    21px 119px 0 0 var(--torch-wood),
+    14px 126px 0 0 var(--torch-wood-light),
+    21px 126px 0 0 var(--torch-wood),
+    14px 133px 0 0 var(--torch-wood-light),
+    21px 133px 0 0 var(--torch-wood),
+    0px 98px 0 0 var(--torch-iron-light),
+    7px 98px 0 0 var(--torch-iron-light),
+    28px 98px 0 0 var(--torch-iron-light),
+    35px 98px 0 0 var(--torch-iron-light),
+    0px 105px 0 0 var(--torch-iron),
+    7px 105px 0 0 var(--torch-iron),
+    28px 105px 0 0 var(--torch-iron),
+    35px 105px 0 0 var(--torch-iron),
+    0px 112px 0 0 var(--torch-iron),
+    35px 112px 0 0 var(--torch-iron),
+    17px 21px 110px 56px color-mix(in srgb, var(--torch-glow) 34%, transparent),
+    17px 21px 34px 14px color-mix(in srgb, var(--torch-glow) 45%, transparent);
+  }
 }
 
 @media (max-width: 860px) {
