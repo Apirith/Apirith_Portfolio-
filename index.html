@@ -44,6 +44,11 @@
         <div class="container">
           <div class="temple-scene" data-temple>
             <canvas class="temple-canvas" width="640" height="360" aria-hidden="true"></canvas>
+            <button class="temple-key temple-sound" type="button" data-temple-sound data-js-only hidden>
+            <svg class="temple-sound-off" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1 4h2v4H1zM3 4h1V3h1V2h1v8H5V9H4V8H3zM8 4h1v1H8zM10 4h1v1h-1zM9 5h1v2H9zM8 7h1v1H8zM10 7h1v1h-1z"/></svg>
+            <svg class="temple-sound-on" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1 4h2v4H1zM3 4h1V3h1V2h1v8H5V9H4V8H3zM8 4h1v4H8zM10 2h1v8h-1z"/></svg>
+            <span class="temple-sound-label">Play temple music</span><span class="temple-sound-short" aria-hidden="true">Music</span>
+            </button>
             <ul class="temple-gates" aria-label="Gates to each part of the site">
               <li>
                 <a class="temple-gate" href="solidworks.html" style="--x: 15%" data-name="SolidWorks" data-title="Designing physical products" data-text="I model parts and assemblies in SolidWorks, draw them up for manufacturing, and build working prototypes." aria-label="SolidWorks gate">
@@ -113,10 +118,6 @@
               <button class="temple-key" type="button" data-temple-left aria-label="Walk left">◀</button>
               <button class="temple-key" type="button" data-temple-right aria-label="Walk right">▶</button>
               <button class="temple-key temple-key-enter" type="button" data-temple-enter>Enter</button>
-              <button class="temple-key temple-sound" type="button" data-temple-sound aria-pressed="false" aria-label="Temple music">
-                <svg class="temple-sound-off" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1 4h2v4H1zM3 4h1V3h1V2h1v8H5V9H4V8H3zM8 4h1v1H8zM10 4h1v1h-1zM9 5h1v2H9zM8 7h1v1H8zM10 7h1v1h-1z"/></svg>
-                <svg class="temple-sound-on" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1 4h2v4H1zM3 4h1V3h1V2h1v8H5V9H4V8H3zM8 4h1v4H8zM10 2h1v8h-1z"/></svg>
-              </button>
             </div>
           </div>
           <p class="temple-role">

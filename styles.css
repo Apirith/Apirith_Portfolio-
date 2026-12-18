@@ -914,17 +914,81 @@ model-viewer {
   margin: 0 auto;
 }
 
-.temple-sound .temple-sound-on,
-.temple-sound[aria-pressed="true"] .temple-sound-off {
+/* The music button carries its own words, so visitors know it is there
+   and what it will do. It sits in the scene's top-right corner, like a
+   game's sound toggle, so it is in view as soon as the page loads. */
+.temple-sound {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-size: 1rem;
+}
+
+.temple-sound[hidden] {
   display: none;
 }
 
-.temple-sound[aria-pressed="true"] .temple-sound-on {
+.temple-sound-short {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  /* small screens: top-left over the tree, clear of the "Now building"
+     sign in the middle and of the walkway the character uses */
+  .temple-sound {
+    min-width: 0;
+    padding: 0 0.45rem;
+    font-size: 0.85rem;
+  }
+
+  .temple-sound svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* the full label stays in the button's name, just not on screen */
+  .temple-sound-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .temple-sound-short {
+    display: inline;
+  }
+
+  .temple-sound {
+    top: 4px;
+    left: 4px;
+    right: auto;
+    bottom: auto;
+    gap: 0.25rem;
+  }
+}
+
+.temple-sound svg {
+  margin: 0;
+}
+
+.temple-sound .temple-sound-on,
+.temple-sound.is-on .temple-sound-off {
+  display: none;
+}
+
+.temple-sound.is-on .temple-sound-on {
   display: block;
 }
 
-/* Pressed is shown by the icon change and a filled button, never colour alone */
-.temple-sound[aria-pressed="true"] {
+/* Playing is shown by the words, the icon and a filled button, never colour alone */
+.temple-sound.is-on {
   background: var(--temple-gold);
   color: var(--temple-dialog);
 }
@@ -1167,10 +1231,13 @@ model-viewer {
     border-width: 1px;
   }
 
-  /* On phones the sign moves up into the sky as one short line */
+  /* On phones the sign moves up into the sky as one short line, in the
+     top-right corner so the music button can have the top-left */
   .temple-plaque {
-    left: 50%;
-    top: 3%;
+    left: auto;
+    right: 4px;
+    top: 4px;
+    transform: none;
     flex-direction: row;
     gap: 0.4em;
     max-width: none;
