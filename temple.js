@@ -202,12 +202,20 @@ document.addEventListener("DOMContentLoaded", () => {
         } else audio.volume = Math.min(1, Math.max(0, v));
       }, 60);
     };
+    // The button's own words say what it will do: "Play temple music" or "Stop music"
+    const label = sound.querySelector(".temple-sound-label");
+    const short = sound.querySelector(".temple-sound-short");  // small screens show this; the full words stay for screen readers
+    const show = (on) => {
+      sound.classList.toggle("is-on", on);
+      label.textContent = on ? "Stop music" : "Play temple music";
+      short.textContent = on ? "Stop" : "Music";
+    };
     sound.addEventListener("click", () => {
-      const on = sound.getAttribute("aria-pressed") !== "true";
-      sound.setAttribute("aria-pressed", String(on));
+      const on = !sound.classList.contains("is-on");
+      show(on);
       if (on) {
         audio.volume = 0;
-        audio.play().then(() => setVol(0.5)).catch(() => sound.setAttribute("aria-pressed", "false"));
+        audio.play().then(() => setVol(0.5)).catch(() => show(false));
       } else {
         setVol(0, () => audio.pause());
       }
