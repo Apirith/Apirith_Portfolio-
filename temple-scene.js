@@ -25,7 +25,7 @@ function clamp(v) { return Math.max(0, Math.min(1, v)); }
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 const SKY = { night: [[8, 10, 28], [20, 24, 58], [46, 40, 86]], gold: [[66, 44, 108], [206, 98, 112], [252, 184, 102]], day: [[58, 128, 204], [124, 184, 228], [236, 224, 196]] };
 function estHour() {
-  try { const p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date()); const h = +p.find((x) => x.type === 'hour').value % 24, m = +p.find((x) => x.type === 'minute').value; return h + m / 60; } catch (e) { return 12; }
+  try { const p = null; const now = new Date(); return now.getHours() + now.getMinutes() / 60; } catch (e) { return 12; }
 }
 
 

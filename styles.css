@@ -128,6 +128,18 @@ a:hover {
 
 /* Skip link ---------------------------------------------------------- */
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .skip-link {
   position: absolute;
   left: 50%;
@@ -223,6 +235,12 @@ img {
   font-size: 1.15rem;
   font-weight: 700;
   letter-spacing: -0.01em;
+}
+
+.brand-icon {
+  width: 1.1em;
+  height: 1.1em;
+  margin-right: 0.45em;
 }
 
 .brand:hover {
@@ -507,6 +525,7 @@ model-viewer {
   top: 53.9%;
   width: 6.6%;
   height: 19.4%;
+  min-width: 44px;
   min-height: 44px;
   transform: translateX(-50%);
   display: flex;
@@ -522,24 +541,71 @@ model-viewer {
   text-decoration: none;
 }
 
+/* Each gate shows a small pixel icon. Its name appears only for the gate the
+   character stands at, or the one under the cursor or keyboard focus. */
 .temple-plate {
-  padding: 2px 8px;
+  display: grid;
+  place-items: center;
+  width: clamp(22px, 2.6vw, 34px);
+  aspect-ratio: 1;
   background: var(--temple-plate);
   color: var(--temple-plate-ink);
   border: 2px solid var(--temple-plate-edge);
-  font-family: "Pixelify Sans", "Manrope", sans-serif;
-  font-size: clamp(0.7rem, 1.2vw, 0.95rem);
-  font-weight: 700;
-  white-space: nowrap;
+  transition: transform 120ms steps(2, end), background-color 120ms steps(1, end);
+}
+
+.temple-icon {
+  width: 70%;
+  height: 70%;
 }
 
 .temple-gate:hover .temple-plate,
+.temple-gate:focus-visible .temple-plate,
 .temple-gate.is-here .temple-plate {
   background: var(--temple-gold);
+  transform: translateY(-3px);
 }
 
 .temple-gate[data-closed] .temple-plate {
   background: var(--temple-muted);
+}
+
+.temple-name {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  padding: 1px 6px;
+  background: var(--temple-plate);
+  color: var(--temple-plate-ink);
+  border: 2px solid transparent;
+  font-family: "Pixelify Sans", "Manrope", sans-serif;
+  font-size: clamp(0.6rem, 0.95vw, 0.8rem);
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity 90ms steps(1, end), background-color 90ms steps(1, end);
+}
+
+/* The gate the character stands at, or the one under the cursor or focus,
+   gets the gold plate and a bolder name. */
+.temple-gate:hover .temple-name,
+.temple-gate:focus-visible .temple-name,
+.temple-gate.is-here .temple-name {
+  background: var(--temple-gold);
+  border-color: var(--temple-plate-edge);
+  font-weight: 700;
+  animation: temple-name-pop 200ms steps(3, end);
+}
+
+.temple-gate[data-closed] .temple-name {
+  background: var(--temple-muted);
+}
+
+@keyframes temple-name-pop {
+  0% { transform: translateX(-50%) scale(0.85); }
+  60% { transform: translateX(-50%) scale(1.08); }
+  100% { transform: translateX(-50%) scale(1); }
 }
 
 .temple-barricade {
@@ -641,6 +707,132 @@ model-viewer {
   display: none;
 }
 
+.temple-dialog-img {
+  display: block;
+  width: 100%;
+  max-height: 150px;
+  margin: 0 0 0.75rem;
+  object-fit: contain;
+  background: var(--temple-night);
+  border: 2px solid var(--temple-bar-edge);
+}
+
+/* Wide screens: picture on the left, words on the right, so the popup stays
+   short enough to never scroll */
+@media (min-width: 720px) {
+  .temple-dialog:has(.temple-dialog-img:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+    column-gap: 1.1rem;
+    width: min(680px, 90%);
+  }
+
+  .temple-dialog:has(.temple-dialog-img:not([hidden])) > * {
+    grid-column: 2;
+  }
+
+  .temple-dialog:has(.temple-dialog-img:not([hidden])) .temple-dialog-img {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    align-self: stretch;
+    height: 100%;
+    max-height: 220px;
+    margin: 0;
+  }
+}
+
+/* Phones: the scene is too small to hold the popup, so it rises from the
+   bottom of the screen as a card, with the picture kept small */
+@media (max-width: 560px) {
+  .temple-dialog {
+    position: fixed;
+    top: auto;
+    bottom: 12px;
+    z-index: 50;
+    width: calc(100% - 24px);
+    max-height: 80vh;
+    transform: translateX(-50%);
+  }
+
+  .temple-dialog-img {
+    max-height: 110px;
+  }
+}
+
+.temple-dialog-img[hidden] {
+  display: none;
+}
+
+/* "Now building" sign hung on the wall at the right end */
+.temple-plaque {
+  position: absolute;
+  left: var(--x);
+  top: 36%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  max-width: 13%;
+  margin: 0;
+  padding: 3px 6px;
+  background: var(--temple-plate);
+  color: var(--temple-plate-ink);
+  border: 2px dashed var(--temple-plate-edge);
+  font-family: "Pixelify Sans", "Manrope", sans-serif;
+  font-size: clamp(0.55rem, 0.85vw, 0.75rem);
+  line-height: 1.15;
+  text-align: center;
+}
+
+.temple-plaque-kicker {
+  font-weight: 700;
+}
+
+.temple-peek {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 4px 8px;
+  background: var(--temple-dialog);
+  color: var(--temple-dialog-text);
+  border: 2px solid var(--temple-gold);
+  font-family: "Pixelify Sans", "Manrope", sans-serif;
+  font-size: clamp(0.65rem, 1vw, 0.85rem);
+  white-space: nowrap;
+}
+
+.temple-peek[hidden] {
+  display: none;
+}
+
+/* Door wipe: the screen darkens from the edges in toward the chosen gate in
+   stepped rings, then the next page loads. A transparent circle with a huge
+   shadow is the dark area; shrinking the circle closes the iris. */
+.temple-wipe {
+  position: fixed;
+  left: var(--cx, 50%);
+  top: var(--cy, 50%);
+  z-index: 100;
+  width: 300vmax;
+  height: 300vmax;
+  border-radius: 50%;
+  box-shadow: 0 0 0 300vmax var(--temple-night);
+  transform: translate(-50%, -50%);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.temple-wipe.is-closing {
+  visibility: visible;
+  animation: temple-wipe-close 400ms steps(7, end) forwards;
+}
+
+@keyframes temple-wipe-close {
+  from { width: 300vmax; height: 300vmax; }
+  to { width: 0; height: 0; }
+}
+
 .temple-dialog-kicker {
   margin: 0;
   color: var(--temple-kicker);
@@ -686,6 +878,7 @@ model-viewer {
 
 .temple-controls {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.6rem;
 }
 
@@ -712,6 +905,201 @@ model-viewer {
   color: var(--temple-dialog);
   border-color: var(--temple-enter);
   font-weight: 700;
+}
+
+.temple-key svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  margin: 0 auto;
+}
+
+.temple-sound .temple-sound-on,
+.temple-sound[aria-pressed="true"] .temple-sound-off {
+  display: none;
+}
+
+.temple-sound[aria-pressed="true"] .temple-sound-on {
+  display: block;
+}
+
+/* Pressed is shown by the icon change and a filled button, never colour alone */
+.temple-sound[aria-pressed="true"] {
+  background: var(--temple-gold);
+  color: var(--temple-dialog);
+}
+
+/* "Go in?" prompt: a small sign over the chosen gate, never over the others */
+.temple-prompt {
+  position: absolute;
+  left: clamp(150px, var(--x), calc(100% - 150px));
+  top: 14%;
+  z-index: 5;
+  width: max-content;
+  max-width: 320px;
+  transform: translateX(-50%);
+  padding: 0.6rem 0.7rem;
+  background: var(--temple-dialog);
+  color: var(--temple-dialog-text);
+  border: 3px solid var(--temple-gold);
+  box-shadow: 0 0 0 3px var(--temple-dialog);
+  font-family: "Pixelify Sans", "Manrope", sans-serif;
+  text-align: center;
+  animation: temple-prompt-in 180ms steps(3, end);
+}
+
+.temple-prompt[hidden] {
+  display: none;
+}
+
+.temple-prompt-q {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+}
+
+.temple-prompt-actions {
+  display: flex;
+  gap: 0.4rem;
+  justify-content: center;
+}
+
+.temple-prompt-go,
+.temple-prompt-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.7rem;
+  border: 2px solid var(--temple-gold);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.temple-prompt-go {
+  background: var(--temple-gold);
+  color: var(--temple-dialog);
+  text-decoration: none;
+}
+
+.temple-prompt-back {
+  background: transparent;
+  color: var(--temple-gold);
+}
+
+@keyframes temple-prompt-in {
+  from { transform: translateX(-50%) scale(0.85); }
+  to { transform: translateX(-50%) scale(1); }
+}
+
+@media (max-width: 560px) {
+  .temple-prompt {
+    left: 50%;
+    top: 6%;
+    max-width: 90%;
+    padding: 0.4rem 0.5rem;
+  }
+
+  .temple-prompt-q {
+    margin-bottom: 0.3rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* Caption strip under the scene: names the gate the character is at, in one
+   quiet band, so every gate stays in view */
+.temple-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin: 0;
+  padding: 0.7rem 1rem;
+  background: var(--temple-dialog);
+  color: var(--temple-dialog-text);
+  border: 2px solid var(--temple-bar-edge);
+  border-top: 0;
+}
+
+.temple-card[hidden] {
+  display: none;
+}
+
+.temple-card-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 0.75rem;
+}
+
+.temple-card-kicker {
+  margin: 0;
+  color: var(--temple-kicker);
+  font-family: "Pixelify Sans", "Manrope", sans-serif;
+  font-size: 0.9rem;
+}
+
+.temple-card-title {
+  margin: 0;
+  color: var(--temple-ink);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.temple-card-text {
+  grid-column: 1 / -1;
+  margin: 0.15rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.temple-card-link {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--temple-gold);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.temple-card.is-fresh .temple-card-body {
+  animation: temple-card-in 220ms steps(3, end);
+}
+
+@keyframes temple-card-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 560px) {
+  .temple-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+  }
+}
+
+.temple-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.6rem;
+  margin: 0.5rem 0 0;
+  color: var(--dark-muted);
+}
+
+.temple-contact a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--temple-gold);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .temple-role {
@@ -746,12 +1134,42 @@ model-viewer {
    shrink, and the character stays put while the gates remain plain links. */
 @media (max-width: 560px) {
   .temple-plate {
-    padding: 1px 3px;
+    width: 22px;
+    border-width: 1px;
+  }
+
+  /* On phones the sign moves up into the sky as one short line */
+  .temple-plaque {
+    left: 50%;
+    top: 3%;
+    flex-direction: row;
+    gap: 0.4em;
+    max-width: none;
+    padding: 1px 5px;
+    border-width: 1px;
+    font-size: 0.6rem;
+    white-space: nowrap;
+  }
+
+  .temple-name {
+    font-size: 0.55rem;
+    padding: 0 3px;
     border-width: 1px;
   }
 
   .temple-barricade-sign {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .temple-plate,
+  .temple-name,
+  .temple-wipe,
+  .temple-card-body,
+  .temple-prompt {
+    transition: none;
+    animation: none !important;
   }
 }
 
@@ -1611,6 +2029,37 @@ h3 {
 
 /* Four equal cells, each centered, with a rule between them, so the gaps read
    the same whatever the length of each value. Two per row on narrow screens. */
+/* Project "at a glance": outcome, role and skills before any detail */
+.glance-section {
+  padding-top: 0;
+}
+
+.glance {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem 2.5rem;
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.glance h3 {
+  margin: 0 0 0.5rem;
+  color: var(--accent-text);
+  font-size: 1rem;
+}
+
+.glance p,
+.glance .bullet-list {
+  margin: 0;
+}
+
+@media (max-width: 860px) {
+  .glance {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .spec-strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
