@@ -933,7 +933,7 @@ model-viewer {
 .temple-prompt {
   position: absolute;
   left: clamp(150px, var(--x), calc(100% - 150px));
-  top: 14%;
+  top: 14%; /* script moves it next to the chosen gate */
   z-index: 5;
   width: max-content;
   max-width: 320px;
@@ -950,6 +950,36 @@ model-viewer {
 
 .temple-prompt[hidden] {
   display: none;
+}
+
+/* The sign lives in the stage around the scene so it can sit below the
+   scene on small screens; script places it next to the chosen gate */
+.temple-stage {
+  position: relative;
+}
+
+/* A small pointer from the sign to the gate it asks about */
+.temple-prompt.has-arrow::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: var(--arrow-x, 50%);
+  border: 9px solid transparent;
+  border-top-color: var(--temple-gold);
+  transform: translate(-50%, 3px);
+}
+
+.temple-prompt.arrow-up {
+  width: 100%;
+  max-width: none;
+}
+
+.temple-prompt.has-arrow.arrow-up::after {
+  top: auto;
+  bottom: 100%;
+  border-top-color: transparent;
+  border-bottom-color: var(--temple-gold);
+  transform: translate(-50%, -3px);
 }
 
 .temple-prompt-q {
@@ -996,7 +1026,6 @@ model-viewer {
 @media (max-width: 560px) {
   .temple-prompt {
     left: 50%;
-    top: 6%;
     max-width: 90%;
     padding: 0.4rem 0.5rem;
   }

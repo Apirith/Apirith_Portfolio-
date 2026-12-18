@@ -18,6 +18,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const pQ = prompt.querySelector(".temple-prompt-q");
   const pGo = prompt.querySelector(".temple-prompt-go");
   const pBack = prompt.querySelector(".temple-prompt-back");
+  const stage = scene.parentElement;  // the container around scene and caption
+  stage.classList.add("temple-stage");
+  stage.insertBefore(prompt, scene.nextSibling);
   const here = document.querySelector("[data-temple-here]");
   const clock = document.querySelector("[data-temple-clock]");
   const peek = scene.querySelector(".temple-peek");
@@ -79,7 +82,7 @@ document.addEventListener("DOMContentLoaded", () => {
     cTitle.textContent = closed ? "Under construction" : g.dataset.title;
     cText.textContent = g.dataset.text;
     cLink.href = g.getAttribute("href");
-    cLink.firstChild.textContent = closed ? "See what's planned" : "Step inside";
+    cLink.firstChild.textContent = closed ? "See what's planned" : "Enter";
   };
 
   // Going in: the character steps through the door, the screen closes in a
@@ -101,15 +104,34 @@ document.addEventListener("DOMContentLoaded", () => {
     hero.classList.remove("is-inside");
   });
 
-  // The small "go in?" prompt above the gate: Step inside or Back outside
+  // The small "go in?" sign on the gate: Enter or Not now
   const ask = (i) => {
     const g = gates[i];
     const closed = g.hasAttribute("data-closed");
     pQ.textContent = closed ? "The " + g.dataset.name + " wing is still being built." : "Enter the " + g.dataset.name + " gate?";
-    pGo.textContent = closed ? "See what's planned" : "Step inside";
+    pGo.textContent = closed ? "See what's planned" : "Enter";
     pGo.href = g.getAttribute("href");
     prompt.style.setProperty("--x", g.style.getPropertyValue("--x"));
     prompt.hidden = false;
+    // Place the sign on the gate it asks about.
+    const box = stage.getBoundingClientRect();
+    const sc = scene.getBoundingClientRect();
+    const tag = (g.querySelector(".temple-name") || g).getBoundingClientRect();
+    prompt.classList.remove("arrow-up");
+    const up = sc.height < 320;  // small screens: no room on the gate itself
+    prompt.classList.toggle("arrow-up", up);  // below the scene it spans the full width
+    const w = prompt.offsetWidth, h = prompt.offsetHeight;
+    const gx = tag.left + tag.width / 2 - box.left;
+    const left = Math.min(Math.max(gx, w / 2), box.width - w / 2);
+    // On larger screens the sign sits right on the chosen gate, centred on
+    // its icon; on small screens it goes just below the scene
+    const plate = (g.querySelector(".temple-plate") || g).getBoundingClientRect();
+    const onGate = plate.top + plate.height / 2 - box.top - h / 2;
+    const top = up ? sc.bottom - box.top + 12 : Math.max(sc.top - box.top + 6, onGate);
+    prompt.style.left = left + "px";
+    prompt.style.top = top + "px";
+    prompt.style.setProperty("--arrow-x", (gx - (left - w / 2)) + "px");
+    prompt.classList.toggle("has-arrow", up);  // the pointer is only needed when the sign is away from the gate
     pGo.focus();
   };
   const unask = (refocus) => {
