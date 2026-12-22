@@ -115,7 +115,7 @@ a:hover {
 }
 
 /* Visible keyboard focus on every interactive element */
-:where(a, button, [tabindex], model-viewer):focus-visible {
+:where(a, button, input, [tabindex], model-viewer):focus-visible {
   outline: 3px solid var(--accent-text);
   outline-offset: 3px;
   border-radius: 6px;
@@ -2071,6 +2071,34 @@ h3 {
   border-radius: var(--radius-md);
 }
 
+/* Slider that scrubs the model's baked "Explode" animation */
+.explode-control {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+  min-height: 44px;
+}
+
+.explode-control[hidden] {
+  display: none;
+}
+
+.explode-control label {
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.explode-control input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: grab;
+}
+
 /* Bullet list (prose, outside project cards) ------------------------------- */
 
 .bullet-list {
@@ -2285,6 +2313,22 @@ h3 {
   aspect-ratio: 1 / 1;
   object-fit: contain;
   background: var(--surface);
+}
+
+/* A single wide video (16:9), shown whole */
+.feature-video {
+  grid-template-columns: 1fr;
+  margin-top: 1.6rem;
+}
+
+.feature-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: var(--surface);
+  border-radius: var(--radius-sm);
 }
 
 /* Status chip for work that isn't exported yet */
