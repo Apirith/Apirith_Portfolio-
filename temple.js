@@ -1,7 +1,7 @@
 /* Temple gates on the home page.
    Without JavaScript every gate is a plain link to its page. With it, a click
    walks the character to the gate and the caption under the scene describes
-   it; a second click, Enter or the caption's link goes inside. */
+   it; the sign's Enter, the Enter key or the caption's link goes inside. */
 document.addEventListener("DOMContentLoaded", () => {
   const scene = document.querySelector("[data-temple]");
   if (!scene || typeof window.TempleScene === "undefined") return;
@@ -172,7 +172,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelector("[data-temple-left]").addEventListener("click", () => walkTo(Math.max(0, at - 1)));
   document.querySelector("[data-temple-right]").addEventListener("click", () => walkTo(Math.min(gates.length - 1, at + 1)));
-  document.querySelector("[data-temple-enter]").addEventListener("click", () => { if (!walking) ask(at); });
+  // The Enter key under the scene goes straight in, like the caption's Enter link
+  document.querySelector("[data-temple-enter]").addEventListener("click", (e) => {
+    if (walking) return;
+    unask(false);
+    enter(at, e);
+  });
   scene.addEventListener("keydown", (e) => {
     if (e.key === "ArrowLeft") { e.preventDefault(); walkTo(Math.max(0, at - 1)); gates[at].focus(); }
     if (e.key === "ArrowRight") { e.preventDefault(); walkTo(Math.min(gates.length - 1, at + 1)); gates[at].focus(); }
