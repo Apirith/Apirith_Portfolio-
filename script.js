@@ -16,6 +16,31 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // "Pull it apart" slider: scrubs the smartwatch model's baked Explode animation
+  const watchViewer = document.getElementById("watch-viewer");
+  const explodeSlider = document.getElementById("watch-explode");
+  if (watchViewer && explodeSlider) {
+    const control = explodeSlider.closest(".explode-control");
+    const setExplode = () => {
+      const amount = explodeSlider.value / 100;
+      watchViewer.currentTime = Math.min(amount, 0.999) * (watchViewer.duration || 1);
+      explodeSlider.setAttribute(
+        "aria-valuetext",
+        amount === 0 ? "Assembled" : amount === 1 ? "Fully apart" : `${Math.round(amount * 100)}% apart`
+      );
+    };
+    const ready = () => {
+      if (!watchViewer.availableAnimations || !watchViewer.availableAnimations.includes("Explode")) return;
+      watchViewer.play();
+      watchViewer.pause();
+      setExplode();
+      control.hidden = false;
+    };
+    if (watchViewer.loaded) ready();
+    else watchViewer.addEventListener("load", ready, { once: true });
+    explodeSlider.addEventListener("input", setExplode);
+  }
+
   if (!revealNodes.length || prefersReducedMotion || !("IntersectionObserver" in window)) {
     revealNodes.forEach((node) => node.classList.add("is-visible"));
     return;

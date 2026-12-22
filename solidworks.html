@@ -109,18 +109,62 @@
 
           <div class="project-hero reveal">
             <model-viewer
+              id="watch-viewer"
               src="assets/cad/fallout-smartwatch/model.glb"
-              alt="Interactive 3D model of the Fallout inspired smartwatch"
+              alt="Interactive 3D model of the smartwatch. The slider below pulls it apart to show the display, ESP32-S3 board, battery, knob encoder and wiring inside the case."
               camera-controls
               touch-action="pan-y"
               auto-rotate
               interaction-prompt="none"
               shadow-intensity="1"
-              exposure="1.05"
+              exposure="0.95"
+              tone-mapping="aces"
               environment-image="neutral"
-              camera-orbit="35deg 72deg 105%"
+              camera-orbit="35deg 68deg 125%"
+              animation-name="Explode"
             ></model-viewer>
-            <p class="hero-viewer-hint">Drag to rotate · scroll the page as normal</p>
+            <div class="explode-control" hidden>
+              <label for="watch-explode">Pull it apart</label>
+              <input
+                type="range"
+                id="watch-explode"
+                min="0"
+                max="100"
+                step="1"
+                value="0"
+                aria-valuetext="Assembled"
+              />
+            </div>
+            <p class="hero-viewer-hint">Drag to rotate · slide to take it apart · scroll the page as normal</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <h2 class="reveal">What's inside</h2>
+          <p class="reveal">
+            I rebuilt the case around the parts it actually holds: the Waveshare ESP32-S3 board
+            with its 1.69-inch touch display, a 602030 LiPo battery, and the EC11 encoder under
+            the volume knob. The knob, power button and strap layout follow my original SolidWorks
+            model. The wires show what connects to what, not their exact routing.
+          </p>
+          <div class="sheet-grid feature-video">
+            <figure class="reveal">
+              <video
+                controls
+                playsinline
+                preload="metadata"
+                poster="assets/cad/fallout-smartwatch/exploded-view-poster.jpg"
+                aria-describedby="exploded-video-caption"
+              >
+                <source src="assets/cad/fallout-smartwatch/exploded-view.mp4" type="video/mp4" />
+                <a href="assets/cad/fallout-smartwatch/exploded-view.mp4">Download the video (MP4)</a>
+              </video>
+              <figcaption id="exploded-video-caption">
+                <span>Exploded view · 15 seconds, no sound</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>

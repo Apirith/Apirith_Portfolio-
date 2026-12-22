@@ -48,9 +48,9 @@ Gaps, in priority order — `NEXT-STEPS.md` has the full list:
 5. **Smartwatch units unconfirmed** — the CAD page says mm.
 6. **Music page has no tracks**, so it's out of the nav. The home page's Music gate shows a barricade and links to the page. Put it back in all five navs when tracks land.
 7. **No player or visit numbers on the Games page**, and no demos or screenshots for the AI projects.
-8. **`model.glb` is a rough stand-in** for the real assembly.
+8. **`model.glb` is a remodel, not a SolidWorks export.** It's the case rebuilt around the real board, battery and knob encoder, with the hardware as simple stand-ins and schematic wiring. It carries a baked `Explode` animation that the "Pull it apart" slider on the CAD page scrubs (`script.js`). `exploded-view.mp4` is the matching video.
 
-The scroll-linked exploded-view interaction from the original brief isn't built. It needs per-part exports from the assembly, or a placeholder-shape prototype first.
+The exploded view is a slider under the 3D viewer, not scroll-linked. Making it scroll-driven is still open.
 
 ## Asking before assuming
 

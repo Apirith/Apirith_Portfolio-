@@ -25,11 +25,11 @@ Nothing below can be guessed.
 
 - [ ] Optional: a contact footer on every page (About carries LinkedIn, résumé and email with a copy button)
 - [x] Write the Dana story into `about.html` — the origin chapter the site was designed around
-- [ ] Replace `model.glb` with the real assembly export
+- [x] Replace `model.glb` — now a remodel around the real hardware with a "Pull it apart" slider; swap in a true SolidWorks export if one is made
 
 ## Later
 
-- [ ] Scroll-linked exploded view — needs per-part exports from the assembly, or a placeholder-shape prototype to validate the mechanic first
+- [ ] Scroll-linked exploded view — the slider version is live; driving the same `Explode` animation from scroll is the remaining step
 - [ ] Second CAD project, once there's one to show
 - [ ] Real links on the AI project cards, as those projects go public
 - [ ] Final pass at 390px and 1280px, then push for Netlify to redeploy
